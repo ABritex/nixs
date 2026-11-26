@@ -5,18 +5,18 @@ import { motion, AnimatePresence } from 'framer-motion'
 const NAV_ITEMS = [
     { label: 'Home', cmd: '~/', href: '/' },
     { label: 'Showcase', cmd: '~/showcase', href: '/show-case' },
-
+    { label: 'Articles', cmd: '~/articles', href: '/articles' },
     { label: 'Contact', cmd: '~/contact', href: '/contact-me' },
 ]
 
 export default function Header() {
     const [open, setOpen] = useState(false)
     const { pathname } = useLocation()
-    const isShowcase = pathname === '/show-case'
+    const isArticles = pathname.startsWith('/articles')
     const [showTooltip, setShowTooltip] = useState(false)
 
     useEffect(() => {
-        if (isShowcase) return
+        if (isArticles) return
         let timer: ReturnType<typeof setTimeout>
         const cycle = () => {
             setShowTooltip(true)
@@ -27,7 +27,7 @@ export default function Header() {
         }
         timer = setTimeout(cycle, 2000)
         return () => clearTimeout(timer)
-    }, [isShowcase])
+    }, [isArticles])
 
     return (
         <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
@@ -43,7 +43,7 @@ export default function Header() {
                         <span className="text-accent">❯</span> goto
                     </span>
                     {NAV_ITEMS.map(({ label, cmd, href }) => {
-                        const linkClass = 'cursor-target relative flex items-center gap-1.5 text-[11px] text-muted-foreground/70 hover:text-foreground px-2.5 py-1.5 transition-colors no-underline after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:h-px after:w-0 after:bg-accent/60 after:transition-all hover:after:w-full' + (label === 'Showcase' && showTooltip ? ' text-accent after:w-full' : '')
+                        const linkClass = 'cursor-target relative flex items-center gap-1.5 text-[11px] text-muted-foreground/70 hover:text-foreground px-2.5 py-1.5 transition-colors no-underline after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:h-px after:w-0 after:bg-accent/60 after:transition-all hover:after:w-full' + (label === 'Articles' && showTooltip ? ' text-accent after:w-full' : '')
                         return (
                             <span key={label} className="relative">
                                 <Link
@@ -53,7 +53,7 @@ export default function Header() {
                                 >
                                     <span className="inline-flex items-center justify-center w-4 h-4 rounded bg-accent/10 text-accent text-[10px] font-semibold">$</span>
                                     {cmd}
-                                    {label === 'Showcase' && !isShowcase && (
+                                    {label === 'Articles' && !isArticles && (
                                         <AnimatePresence>
                                             {showTooltip && (
                                                 <motion.span

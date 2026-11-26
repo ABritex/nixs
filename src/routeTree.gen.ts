@@ -9,13 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShowCaseRouteImport } from './routes/show-case'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ContactMeRouteImport } from './routes/contact-me'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
+import { Route as ArticlesDevJourneyRouteImport } from './routes/articles/dev-journey'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShowCaseRoute = ShowCaseRouteImport.update({
   id: '/show-case',
   path: '/show-case',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactMeRoute = ContactMeRouteImport.update({
@@ -28,44 +48,120 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
+  id: '/articles/',
+  path: '/articles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesDevJourneyRoute = ArticlesDevJourneyRouteImport.update({
+  id: '/articles/dev-journey',
+  path: '/articles/dev-journey',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact-me': typeof ContactMeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/show-case': typeof ShowCaseRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/articles/dev-journey': typeof ArticlesDevJourneyRoute
+  '/articles/': typeof ArticlesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact-me': typeof ContactMeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/show-case': typeof ShowCaseRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/articles/dev-journey': typeof ArticlesDevJourneyRoute
+  '/articles': typeof ArticlesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact-me': typeof ContactMeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/show-case': typeof ShowCaseRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/articles/dev-journey': typeof ArticlesDevJourneyRoute
+  '/articles/': typeof ArticlesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact-me' | '/show-case'
+  fullPaths:
+    | '/'
+    | '/contact-me'
+    | '/llms.txt'
+    | '/robots.txt'
+    | '/show-case'
+    | '/sitemap.xml'
+    | '/articles/dev-journey'
+    | '/articles/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact-me' | '/show-case'
-  id: '__root__' | '/' | '/contact-me' | '/show-case'
+  to:
+    | '/'
+    | '/contact-me'
+    | '/llms.txt'
+    | '/robots.txt'
+    | '/show-case'
+    | '/sitemap.xml'
+    | '/articles/dev-journey'
+    | '/articles'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact-me'
+    | '/llms.txt'
+    | '/robots.txt'
+    | '/show-case'
+    | '/sitemap.xml'
+    | '/articles/dev-journey'
+    | '/articles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactMeRoute: typeof ContactMeRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShowCaseRoute: typeof ShowCaseRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ArticlesDevJourneyRoute: typeof ArticlesDevJourneyRoute
+  ArticlesIndexRoute: typeof ArticlesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/show-case': {
       id: '/show-case'
       path: '/show-case'
       fullPath: '/show-case'
       preLoaderRoute: typeof ShowCaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact-me': {
@@ -82,13 +178,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/articles/': {
+      id: '/articles/'
+      path: '/articles'
+      fullPath: '/articles/'
+      preLoaderRoute: typeof ArticlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/dev-journey': {
+      id: '/articles/dev-journey'
+      path: '/articles/dev-journey'
+      fullPath: '/articles/dev-journey'
+      preLoaderRoute: typeof ArticlesDevJourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactMeRoute: ContactMeRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   ShowCaseRoute: ShowCaseRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ArticlesDevJourneyRoute: ArticlesDevJourneyRoute,
+  ArticlesIndexRoute: ArticlesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,9 @@
 {
+    "id": "/",
     "short_name": "Nicholas Abeleda",
     "name": "Nicholas Abeleda — Full-Stack Developer Portfolio",
+    "description": "Portfolio of Nicholas Abeleda, a full-stack developer and designer building clean, performant web applications.",
+    "lang": "en-US",
     "icons": [
         {
             "src": "favicon.ico",
@@ -18,7 +21,8 @@
             "sizes": "512x512"
         }
     ],
-    "start_url": ".",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
     "theme_color": "#0d0b12",
     "background_color": "#0d0b12"

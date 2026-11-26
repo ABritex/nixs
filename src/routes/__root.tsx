@@ -5,6 +5,7 @@ import { Sun, Moon } from 'lucide-react'
 import appCss from '../styles.css?url'
 import { Providers } from '#/components/providers'
 import { cn } from '#/lib/utils'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_TITLE, SITE_TWITTER, SITE_URL } from '#/lib/seo'
 import Footer from '#/components/footer'
 import Header from '#/components/header'
 import { SmoothScroll } from '#/components/smooth-scroll'
@@ -19,122 +20,84 @@ export const Route = createRootRoute({
         meta: [
             { charSet: 'utf-8' },
             { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-            { name: 'robots', content: 'index, follow' },
+            { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
             { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#ffffff' },
             { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0f0f0f' },
             { name: 'color-scheme', content: 'light dark' },
-            {
-                title: 'Nicholas Abeleda — Full-Stack Developer & Designer',
-            },
-            {
-                name: 'title',
-                content: 'Nicholas Abeleda — Full-Stack Developer & Designer',
-            },
-            {
-                name: 'description',
-                content: 'Full-stack developer specializing in Next.js, React, Node.js, and PostgreSQL. Building clean, performant web applications with modern tooling. Based in the Philippines.',
-            },
-            {
-                name: 'keywords',
-                content: 'full-stack developer, web developer, next.js, react, node.js, typescript, portfolio, philippines, UI/UX design',
-            },
-            {
-                name: 'author',
-                content: 'Nicholas Abeleda',
-            },
-            {
-                property: 'og:title',
-                content: 'Nicholas Abeleda — Full-Stack Developer & Designer',
-            },
-            {
-                property: 'og:description',
-                content: 'Full-stack developer specializing in Next.js, React, Node.js, and PostgreSQL. Building clean, performant web applications.',
-            },
-            {
-                property: 'og:url',
-                content: 'https://nixs-portfolio.vercel.app/',
-            },
-            {
-                property: 'og:site_name',
-                content: 'Nicholas Abeleda',
-            },
-            {
-                property: 'og:image',
-                content: '/images/bg.jpg',
-            },
-            {
-                property: 'og:image:type',
-                content: 'image/jpeg',
-            },
-            {
-                property: 'og:image:width',
-                content: '1920',
-            },
-            {
-                property: 'og:image:height',
-                content: '1080',
-            },
-            {
-                property: 'og:image:alt',
-                content: 'Nicholas Abeleda portfolio preview',
-            },
-            {
-                property: 'og:locale',
-                content: 'en_US',
-            },
-            {
-                property: 'og:type',
-                content: 'website',
-            },
-            {
-                name: 'twitter:card',
-                content: 'summary_large_image',
-            },
-            {
-                name: 'twitter:site',
-                content: '@ABr1tex',
-            },
-            {
-                name: 'twitter:creator',
-                content: '@ABr1tex',
-            },
-            {
-                name: 'twitter:title',
-                content: 'Nicholas Abeleda — Full-Stack Developer & Designer',
-            },
-            {
-                name: 'twitter:description',
-                content: 'Full-stack developer specializing in Next.js, React, Node.js, and PostgreSQL.',
-            },
-            {
-                name: 'twitter:image',
-                content: '/images/bg.jpg',
-            },
+            { name: 'application-name', content: SITE_NAME },
+            { name: 'author', content: SITE_NAME },
+            { name: 'creator', content: SITE_NAME },
+            { name: 'publisher', content: SITE_NAME },
+            { name: 'format-detection', content: 'telephone=no' },
+            { property: 'og:site_name', content: SITE_NAME },
+            { property: 'og:locale', content: 'en_US' },
+            { property: 'og:image:type', content: 'image/jpeg' },
+            { property: 'og:image:width', content: '1920' },
+            { property: 'og:image:height', content: '1080' },
+            { name: 'twitter:card', content: 'summary_large_image' },
+            { name: 'twitter:site', content: SITE_TWITTER },
+            { name: 'twitter:creator', content: SITE_TWITTER },
         ],
         links: [
-            { rel: 'canonical', href: 'https://nixs-portfolio.vercel.app/' },
             { rel: 'icon', type: 'image/png', href: '/logo192.png' },
             { rel: 'apple-touch-icon', href: '/logo192.png' },
+            { rel: 'manifest', href: '/manifest.json' },
+            { rel: 'sitemap', type: 'application/xml', title: 'Sitemap', href: '/sitemap.xml' },
+            { rel: 'author', href: '/llms.txt' },
             { rel: 'stylesheet', href: appCss },
-            { rel: 'preload', href: '/fonts/GeistSans.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
-            { rel: 'preload', href: '/fonts/JetBrainsMono.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
         ],
         scripts: [
             {
                 type: 'application/ld+json',
-                innerHTML: JSON.stringify({
+                children: JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'WebSite',
+                    '@id': `${SITE_URL}/#website`,
+                    name: SITE_NAME,
+                    url: SITE_URL,
+                    description: SITE_DESCRIPTION,
+                    inLanguage: 'en-US',
+                    publisher: {
+                        '@id': `${SITE_URL}/#person`,
+                    },
+                }),
+            },
+            {
+                type: 'application/ld+json',
+                children: JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'Person',
-                    name: 'Nicholas Abeleda',
-                    url: 'https://nixs-portfolio.vercel.app/',
+                    '@id': `${SITE_URL}/#person`,
+                    name: SITE_NAME,
+                    url: SITE_URL,
+                    image: SITE_OG_IMAGE,
                     jobTitle: 'Full-Stack Developer & Designer',
-                    email: 'nicos.abeleda@gmail.com',
+                    description: SITE_DESCRIPTION,
+                    email: 'mailto:nicos.abeleda@gmail.com',
+                    address: {
+                        '@type': 'PostalAddress',
+                        addressCountry: 'PH',
+                    },
                     sameAs: [
                         'https://github.com/ABritex',
                         'https://www.youtube.com/@ABr1tex',
                         'https://x.com/ABr1tex',
                     ],
-                    knowsAbout: ['React', 'Next.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Tailwind CSS'],
+                    alumniOf: {
+                        '@type': 'CollegeOrUniversity',
+                        name: 'Occidental Mindoro State College',
+                    },
+                    knowsAbout: [
+                        'React',
+                        'TypeScript',
+                        'Node.js',
+                        'PostgreSQL',
+                        'Next.js',
+                        'TanStack Start',
+                        'Tailwind CSS',
+                        'Full-Stack Development',
+                        'UI/UX Design',
+                    ],
                 }),
             },
         ],

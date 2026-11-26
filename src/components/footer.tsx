@@ -4,6 +4,7 @@ import { PERSON } from '#/constants/personal'
 const NAV_ITEMS = [
     { label: 'Home', href: '/' },
     { label: 'Showcase', href: '/show-case' },
+    { label: 'Articles', href: '/articles' },
     { label: 'Contact', href: '/contact-me' },
 ]
 
