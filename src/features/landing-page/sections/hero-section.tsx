@@ -1,160 +1,158 @@
-import { useEffect, useRef } from 'react'
-import { gsap, SplitText } from '#/lib/gsap'
-import { PERSON } from '#/constants/personal'
-import { SOCIALS } from '../constants'
+import { useEffect, useRef } from "react";
+import { gsap } from "#/lib/gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PERSON } from "#/constants/personal";
+import { useSectionTheme } from "../use-section-theme";
+import Magnet from "#/components/interactive/magnet";
+import TechProximityText from "#/components/interactive/tech-proximity-text";
+import { heroDelay } from "#/components/layout/preloader";
 
-const HIRE_STATS = [
-    { value: 2022, suffix: '', label: 'Active Since' },
-    { value: 27, suffix: '', label: 'Projects Shipped' },
-    { value: 5, suffix: '+', label: 'Clients Served' },
-]
-
-const TECH = ['React', 'Node', 'TypeScript', 'Python', 'Postgres', 'Next.js']
+const ROLES = ["Full-stack developer", "UI/UX designer", "Graphic editor", "Builder"];
 
 export default function HeroSection() {
-    const sectionRef = useRef<HTMLDivElement>(null)
-    const headingRef = useRef<HTMLHeadingElement>(null)
-    const subtitleRef = useRef<HTMLParagraphElement>(null)
-    const badgeRef = useRef<HTMLDivElement>(null)
-    const ctaRef = useRef<HTMLDivElement>(null)
-    const statsRef = useRef<HTMLDivElement>(null)
-    const techRef = useRef<HTMLDivElement>(null)
-    const socialsRef = useRef<HTMLDivElement>(null)
-    const scrollRef = useRef<HTMLDivElement>(null)
-    const avatarWrapRef = useRef<HTMLDivElement>(null)
-    const orbit1Ref = useRef<HTMLDivElement>(null)
-    const orbit2Ref = useRef<HTMLDivElement>(null)
+    const ref = useRef<HTMLElement>(null);
+    useSectionTheme(ref, "#efebe3", "#0b0b0c");
 
     useEffect(() => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let off: (() => void) | undefined;
+
         const ctx = gsap.context(() => {
-            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+            // one entrance sequence
+            gsap.timeline({ delay: heroDelay(), defaults: { ease: "expo.out" } })
+                .from(".h-cons", { scaleY: 0, transformOrigin: "top", duration: 1.6, stagger: 0.08 })
+                .from(".h-char", { yPercent: 115, rotate: 8, transformOrigin: "0% 100%", duration: 1.5, stagger: 0.03 }, 0.2)
+                .from(".h-fade", { opacity: 0, y: 14, duration: 0.9, stagger: 0.06 }, 0.9)
+                .from(".h-ticker", { yPercent: 100, duration: 1.1 }, 0.7);
 
-            tl.fromTo(avatarWrapRef.current, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6 })
-            tl.fromTo(orbit1Ref.current, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1 }, '-=0.4')
-            tl.fromTo(orbit2Ref.current, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2 }, '-=0.6')
+            gsap.to(".h-name", { yPercent: -10, ease: "none", scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true } });
 
-            if (headingRef.current) {
-                const split = new SplitText(headingRef.current, { type: 'chars' })
-                tl.fromTo(split.chars,
-                    { yPercent: 100, opacity: 0 },
-                    { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.018 },
-                    '-=0.3'
-                )
-            }
+            if (reduce) return;
 
-            tl.fromTo(badgeRef.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25 }, '-=0.1')
-            tl.fromTo(subtitleRef.current, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 })
-            tl.fromTo(statsRef.current?.children ?? [], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.05 }, '-=0.05')
-            tl.fromTo(ctaRef.current?.children ?? [], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.05 }, '-=0.05')
-            tl.fromTo(techRef.current, { opacity: 0 }, { opacity: 1, duration: 0.25 }, '-=0')
-            tl.fromTo(socialsRef.current, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25 }, '-=0')
-            tl.fromTo(scrollRef.current, { opacity: 0 }, { opacity: 1, duration: 0.2 }, '-=0')
-        }, sectionRef)
+            // role ticker: speeds up and skews with scroll velocity
+            const loop = gsap.to(".h-track", { xPercent: -50, duration: 20, ease: "none", repeat: -1 });
+            ScrollTrigger.create({
+                trigger: document.body,
+                start: "top top",
+                end: "bottom bottom",
+                onUpdate: (s) => {
+                    const v = s.getVelocity();
+                    const speed = 1 + Math.min(Math.abs(v) / 200, 8);
+                    const dir = v < 0 ? -1 : 1;
+                    gsap.fromTo(loop, { timeScale: dir * speed }, { timeScale: 1, duration: 1.2, ease: "power3.out", overwrite: true });
+                    gsap.fromTo(".h-track", { skewX: gsap.utils.clamp(-10, 10, -v / 350) }, { skewX: 0, duration: 0.8, ease: "power3.out", overwrite: "auto" });
+                },
+            });
+        }, ref);
 
-        return () => ctx.revert()
-    }, [])
+        return () => {
+            off?.();
+            ctx.revert();
+        };
+    }, []);
 
     return (
-        <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center px-4 pt-2 pb-16  overflow-hidden ">
-            <div className="relative z-10 w-full max-w-2xl mx-auto text-center space-y-6">
-                <div ref={badgeRef}
-                    className="inline-flex items-center gap-2 px-4 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase"
-                    style={{ border: '1px solid hsl(var(--accent) / 0.3)', background: 'hsl(var(--accent) / 0.06)', color: 'hsl(var(--accent))' }}
-                >
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                    Open for work — available now
-                </div>
+        <section ref={ref} id="top" className="relative min-h-svh flex flex-col justify-end overflow-hidden">
+            <div aria-hidden className="absolute inset-0 pointer-events-none flex justify-between">
+                {[0, 1, 2, 3, 4].map((i) => (
+                    <span key={i} className="h-cons w-px bg-current/20" />
+                ))}
+            </div>
 
-                <div className="flex justify-center">
-                    <div ref={avatarWrapRef} className="relative group">
-                        <div ref={orbit1Ref}
-                            className="absolute inset-0 rounded-full transition-all duration-500 group-hover:scale-125 group-hover:border-accent/40"
-                            style={{
-                                border: '1px solid hsl(var(--accent) / 0.15)',
-                                transform: 'scale(1.2)',
-                            }}
-                        />
-                        <div ref={orbit2Ref}
-                            className="absolute inset-0 rounded-full transition-all duration-500 group-hover:scale-140 group-hover:border-accent/30"
-                            style={{
-                                border: '1px dashed hsl(var(--primary) / 0.12)',
-                                transform: 'scale(1.35)',
-                            }}
-                        />
-                        <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden mx-auto transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_80px_hsl(var(--accent)/0.25)]"
-                            style={{
-                                border: '2px solid hsl(var(--border) / 0.3)',
-                                background: 'hsl(var(--card))',
-                                boxShadow: '0 0 60px hsl(var(--accent) / 0.12)',
-                            }}
-                        >
-                            <img src="/images/1by1.png" alt={PERSON.name}
-                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                                loading="lazy" decoding="async"
-                            />
-                        </div>
-                        <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[8px] font-mono text-accent tracking-widest uppercase whitespace-nowrap">
-                            Click to connect
-                        </div>
+            <div className="relative flex items-end justify-between gap-6 px-[var(--m)] mb-[clamp(14px,2.4vw,36px)]">
+                <div>
+                    <p className="h-fade font-medium tracking-[-0.025em] leading-[1.3] max-w-[22ch]" style={{ fontSize: "clamp(20px,2.4vw,36px)" }}>
+                        Web apps, mobile apps and the graphics around them.
+                    </p>
+                    <div className="h-fade flex flex-wrap gap-3 mt-5 text-[15px] font-semibold">
+                        <Magnet padding={50} magnetStrength={3}>
+                            <a
+                                href="#contact"
+                                className="cursor-target inline-flex items-center gap-2.5 bg-ink text-paper border border-ink px-5 py-3 hover:bg-transparent hover:text-ink transition-colors"
+                            >
+                                <i className="size-[7px] rounded-full bg-gold" />
+                                Start a project
+                            </a>
+                        </Magnet>
+                        <Magnet padding={50} magnetStrength={3}>
+                            <a href="#work" className="cursor-target inline-flex border border-current px-5 py-3 hover:bg-ink hover:text-paper transition-colors">
+                                View work
+                            </a>
+                        </Magnet>
+                        <Magnet padding={50} magnetStrength={3}>
+                            <a
+                                href="/resume-abeleda-nicholas.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="cursor-target inline-flex items-center gap-2 border border-current px-5 py-3 hover:bg-ink hover:text-paper transition-colors"
+                            >
+                                Resume <span aria-hidden>↗</span>
+                            </a>
+                        </Magnet>
                     </div>
                 </div>
+                <p className="h-fade hidden md:block text-[13px] leading-snug text-right">
+                    <span className="inline-block size-[0.6em] rounded-full bg-gold mr-2" />
+                    Open for projects
+                    <br />
+                    <span className="opacity-60">Next.js, Flutter, Python</span>
+                </p>
+            </div>
 
-                <div className="space-y-2">
-                    <p className="text-xs font-mono text-muted-foreground/70 tracking-[0.2em] uppercase">{PERSON.name}</p>
-
-                    <h1 ref={headingRef} className="text-[clamp(28px,5vw,52px)] font-black leading-[1.05] tracking-[-0.02em] text-foreground text-balance">
-                        Full-stack builder who ships products that work.
-                    </h1>
-
-                    <p ref={subtitleRef} className="text-sm text-muted-foreground/80 max-w-md mx-auto leading-relaxed text-balance">
-                        Python & TypeScript — I build things that work, from concept to deployment.
-                    </p>
-                </div>
-
-                <div ref={statsRef} className="flex items-center justify-center gap-6 md:gap-10">
-                    {HIRE_STATS.map((s) => (
-                        <div key={s.label} className="text-center">
-                            <p className="text-lg md:text-xl font-black text-foreground">
-                                {s.value}<span className="text-xs text-muted-foreground/60 font-mono">{s.suffix}</span>
-                            </p>
-                            <p className="text-[9px] font-mono text-muted-foreground/60 tracking-wide">{s.label}</p>
+            <h1 className="sr-only">{PERSON.name} — Full-Stack Developer &amp; Designer</h1>
+            <div className="h-name relative z-10 ml-[calc(var(--m)-0.05em)] mr-[var(--m)] flex flex-col" aria-hidden="true" style={{ height: "min(42vw,52svh)" }}>
+                {PERSON.name
+                    .toUpperCase()
+                    .split(" ")
+                    .map((word, i, words) => (
+                        <div key={word} className="relative flex-1 min-h-0">
+                            {/* bleed lets dragged / kicked letters travel past the word's box without being clipped.
+                                Each word gets room for the rows above / below it: the upper word needs more at the bottom, the lower word more at the top. */}
+                            <TechProximityText
+                                text={word}
+                                fontWeight={500}
+                                peakWeight={900}
+                                proximityRadius={240}
+                                fontSize={420}
+                                letterSpacing={-0.04}
+                                color="currentColor"
+                                accentColor="var(--gold, #c8a664)"
+                                align="left"
+                                intro="metrics"
+                                introDuration={1.8}
+                                reveal="letter"
+                                reach={180}
+                                softness={0.7}
+                                specks={10}
+                                selection
+                                labels={false}
+                                guides={false}
+                                draggable
+                                bounce={0.35}
+                                clickKick
+                                sweep={false}
+                                idleWave
+                                proximity
+                                bleed={{ top: 600 + i * 300, right: 60, bottom: 140 + (words.length - 1 - i) * 300, left: 60 }}
+                            />
                         </div>
                     ))}
-                </div>
+            </div>
 
-                <div ref={ctaRef} className="flex items-center justify-center gap-3 pt-1">
-                    <a href="/contact-me" className="cursor-target inline-flex px-6 py-2.5 rounded-full bg-foreground text-background text-xs font-semibold font-mono hover:opacity-90 transition-all">
-                        Hire Me
-                    </a>
-                    <a href="/show-case" className="cursor-target inline-flex px-6 py-2.5 rounded-full bg-card text-foreground text-xs font-mono border border-border/50 hover:bg-foreground/10 transition-all">
-                        View Projects
-                    </a>
-                    <a href="/resume-n.pdf" target="_blank" className="cursor-target inline-flex px-6 py-2.5 rounded-full bg-card text-foreground text-xs font-mono border border-border/30 hover:bg-foreground/10 transition-all">
-                        ↓ Resume
-                    </a>
-                </div>
-
-                <div ref={techRef} className="flex items-center justify-center gap-3 pt-1">
-                    {TECH.map((t) => (
-                        <span key={t} className="text-[9px] font-mono px-2 py-0.5 rounded"
-                            style={{ background: 'hsl(var(--card))', color: 'hsl(var(--muted-foreground) / 0.8)', border: '1px solid hsl(var(--border) / 0.3)' }}
-                        >
-                            {t}
-                        </span>
-                    ))}
-                </div>
-
-                <div ref={socialsRef} className="flex items-center justify-center gap-4 pt-2">
-                    {SOCIALS.map((s) => (
-                        <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer"
-                            className="text-[10px] font-mono text-muted-foreground/60 hover:text-foreground transition-colors tracking-wider uppercase"
-                        >
-                            <img src={s.icon} alt="" className="w-3 h-3 inline-block mr-1.5 dark:invert" />
-                            {s.label}
-                        </a>
+            <div aria-hidden className="h-ticker relative mt-[clamp(10px,1.6vw,24px)] overflow-hidden bg-ink text-paper">
+                <div className="h-track flex w-max">
+                    {[0, 1].map((k) => (
+                        <div key={k} className="flex shrink-0">
+                            {[...ROLES, ...ROLES].map((r, i) => (
+                                <span key={i} className="flex items-center gap-8 pr-8 py-3 whitespace-nowrap font-semibold" style={{ fontSize: "clamp(16px,1.6vw,22px)" }}>
+                                    {r}
+                                    <i className="size-2 rounded-full bg-gold" />
+                                </span>
+                            ))}
+                        </div>
                     ))}
                 </div>
             </div>
         </section>
-    )
+    );
 }

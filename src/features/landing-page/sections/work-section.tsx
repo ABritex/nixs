@@ -1,379 +1,253 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { gsap } from '#/lib/gsap'
-import { AnimatePresence, motion } from 'framer-motion'
-import { PROJECTS, GRAPHICS_DESIGNS } from '#/features/showcase/constants'
-import { Tooltip } from '#/components/ui/tooltip-card'
-import { LinkPreview } from '#/components/ui/link-preview'
-import { useOutsideClick } from '#/hooks/use-outside-click'
-import {
-    DraggableCardBody,
-    DraggableCardContainer,
-} from '#/components/ui/draggable-card'
-
-const TECH_DESCRIPTIONS: Record<string, string> = {
-    'Next.js': 'React framework with App Router, SSR, and RSC support',
-    'React': 'Component-based UI library with hooks and context',
-    'TypeScript': 'Typed JavaScript with strict mode and generics',
-    'PostgreSQL': 'Relational database with complex queries',
-    'Drizzle ORM': 'Type-safe ORM with schema design and migrations',
-    'Supabase': 'Backend services with auth, storage, and real-time DB',
-    'Firebase': 'BaaS with real-time DB, auth, and cloud functions',
-    'Tailwind CSS': 'Utility-first CSS framework for design systems',
-    'Node.js': 'Server-side JavaScript with REST APIs and middleware',
-    'Discord.js': 'Node.js library for building Discord bots',
-    'Flutter': 'Cross-platform mobile framework by Google',
-    'Android Studio': 'Official IDE for Android development',
-    'Jetpack Compose': 'Modern Android UI toolkit',
-    'Prisma': 'Next-generation ORM with schema modeling',
-    'Redis': 'In-memory data store for caching and pub/sub',
-    'TanStack': 'Query, Table, Router — powerful data utilities',
-    'Better Auth': 'Authentication and session management',
-    'Neon DB': 'Serverless PostgreSQL with branching',
-    'Vercel': 'CI/CD platform with edge functions',
-    'Cloudflare': 'CDN, Workers, and R2 storage',
-    'Docker': 'Containerization with compose orchestration',
-    'Linux': 'Daily driver — Arch & Ubuntu systems',
-    'Git': 'Version control with branching, rebasing, and CLI',
-    'Bash / Zsh': 'Shell scripting and dotfiles configuration',
-    'Figma': 'UI/UX design and prototyping tool',
-    'JavaScript': 'ES6+ with async/await patterns',
-    'AI/LLM': 'Language model integration and prompt engineering',
-    'WebSocket': 'Real-time bidirectional communication',
-    'Three.js': '3D rendering and WebGL library',
-    'Python': 'General-purpose language for AI, scripting, and backend',
-    'TensorFlow': 'Open-source ML framework for model training and inference',
-    'PyTorch': 'Deep learning framework with dynamic computation graphs',
-    'Hugging Face': 'Library of pretrained transformer models and pipelines',
-    'LangChain': 'Framework for building LLM-powered applications',
-    'Ollama': 'Local LLM runner for private, offline inference',
-    'FAISS': 'Vector similarity search for efficient memory retrieval',
-    'Live2D': '2D character animation system with expression states',
-    'YouTube API': 'YouTube Data API and IRC for live chat integration',
-    'TTS': 'Text-to-speech synthesis for real-time voice output',
-}
-
-const TECH_COLORS: Record<string, string> = {
-    'Next.js': 'from-blue-500/20 to-blue-600/10',
-    'React': 'from-cyan-500/20 to-cyan-600/10',
-    'TypeScript': 'from-blue-600/20 to-indigo-600/10',
-    'JavaScript': 'from-yellow-500/20 to-amber-600/10',
-    'Python': 'from-yellow-400/20 to-green-500/10',
-    'TensorFlow': 'from-orange-500/20 to-amber-600/10',
-    'PyTorch': 'from-red-500/20 to-rose-600/10',
-    'Hugging Face': 'from-yellow-500/20 to-amber-500/10',
-    'LangChain': 'from-green-600/20 to-emerald-600/10',
-    'Ollama': 'from-indigo-500/20 to-purple-600/10',
-    'FAISS': 'from-blue-500/20 to-cyan-600/10',
-    'Live2D': 'from-pink-500/20 to-rose-600/10',
-    'YouTube API': 'from-red-500/20 to-rose-600/10',
-    'TTS': 'from-violet-500/20 to-purple-600/10',
-    'PostgreSQL': 'from-indigo-500/20 to-indigo-600/10',
-    'Drizzle ORM': 'from-orange-500/20 to-orange-600/10',
-    'Supabase': 'from-emerald-500/20 to-emerald-600/10',
-    'Firebase': 'from-amber-500/20 to-amber-600/10',
-    'Tailwind CSS': 'from-teal-500/20 to-teal-600/10',
-    'Node.js': 'from-green-500/20 to-green-600/10',
-    'Discord.js': 'from-indigo-400/20 to-indigo-500/10',
-    'Flutter': 'from-sky-500/20 to-sky-600/10',
-    'Prisma': 'from-slate-500/20 to-slate-600/10',
-    'Redis': 'from-red-500/20 to-red-600/10',
-    'TanStack': 'from-pink-500/20 to-pink-600/10',
-    'Docker': 'from-blue-400/20 to-blue-500/10',
-    'AI/LLM': 'from-fuchsia-500/20 to-purple-600/10',
-    'WebSocket': 'from-green-400/20 to-emerald-500/10',
-    'Three.js': 'from-violet-500/20 to-violet-600/10',
-}
-
-const activeProjects = PROJECTS.filter(p => !p.status || p.status !== 'postponed')
+import { useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
+import { gsap, SplitText } from "#/lib/gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PROJECTS } from "../constants/projects";
+import { useSectionTheme } from "../use-section-theme";
 
 export default function WorkSection() {
-    const [active, setActive] = useState<(typeof activeProjects)[number] | null>(null)
-    const id = useId()
-    const ref = useRef<HTMLDivElement>(null)
-    const bgRef = useRef<HTMLDivElement>(null)
-    const modalRef = useRef<HTMLDivElement>(null)
-    const cardContainerRef = useRef<HTMLDivElement>(null)
-    const gridRef = useRef<HTMLDivElement>(null)
+    const ref = useRef<HTMLElement>(null);
+    const track = useRef<HTMLDivElement>(null);
+    const cnt = useRef<HTMLSpanElement>(null);
+    const fills = useRef<(HTMLElement | null)[]>([]);
+    const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+    const skip = useRef<HTMLButtonElement>(null);
+    const pin = useRef<ScrollTrigger | null>(null);
+    useSectionTheme(ref, "#0b0b0c", "#efebe3");
 
-    const graphicsCards = useMemo(() => {
-        return [...GRAPHICS_DESIGNS].sort((a, b) => {
-            const seed = 42
-            const ha = a.id.charCodeAt(0) * seed
-            const hb = b.id.charCodeAt(0) * seed
-            return ha - hb
-        }).slice(0, 7)
-    }, [])
+    // jump to a point in the pan (0 = first project, 1 = end of the strip)
+    const goTo = (p: number) => {
+        const s = pin.current;
+        if (s) window.scrollTo({ top: s.start + p * (s.end - s.start) });
+    };
+    // leave the section entirely: land on the next one
+    const skipAll = () => {
+        const s = pin.current;
+        if (s) window.scrollTo({ top: s.end + window.innerHeight });
+    };
 
     useEffect(() => {
+        const N = PROJECTS.length;
         const ctx = gsap.context(() => {
-            gsap.to(bgRef.current, {
-                yPercent: 10, scale: 1.06, ease: 'none',
-                scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: 1.5 },
-            })
-            const cards = gridRef.current?.querySelectorAll('.project-card')
-            if (cards) {
-                gsap.fromTo(cards,
-                    { opacity: 0, y: 24 },
-                    { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out',
-                        scrollTrigger: { trigger: ref.current, start: 'top 70%' },
-                    }
-                )
-            }
-        }, ref)
-        return () => ctx.revert()
-    }, [])
+            const el = track.current!;
+            const dist = () => el.scrollWidth - window.innerWidth;
+            const st = { trigger: ref.current, start: "top top", end: () => `+=${dist()}`, scrub: 1, invalidateOnRefresh: true };
 
-    useEffect(() => {
-        function onKeyDown(e: KeyboardEvent) {
-            if (e.key === 'Escape') setActive(null)
-        }
-        window.addEventListener('keydown', onKeyDown)
-        return () => window.removeEventListener('keydown', onKeyDown)
-    }, [])
+            const pan = gsap.to(el, {
+                x: () => -dist(),
+                ease: "none",
+                scrollTrigger: {
+                    ...st,
+                    pin: true,
+                    anticipatePin: 1,
+                    refreshPriority: 2,
+                    onUpdate: (s) => {
+                        const i = Math.round(s.progress * N);
+                        if (cnt.current) cnt.current.textContent = i >= N ? "All work" : `${i + 1} / ${N}`;
+                        // each segment fills while its project is the one on screen
+                        fills.current.forEach((f, j) => {
+                            if (f) f.style.transform = `scaleX(${gsap.utils.clamp(0, 1, s.progress * N - j)})`;
+                        });
+                        tabs.current.forEach((t, j) => t?.setAttribute("data-active", String(j === Math.min(i, N - 1))));
+                        // skip fades out once there is nothing left to skip
+                        if (skip.current) {
+                            const done = s.progress > 0.97;
+                            skip.current.style.opacity = done ? "0" : "1";
+                            skip.current.style.pointerEvents = done ? "none" : "auto";
+                        }
+                    },
+                },
+            });
+            pin.current = pan.scrollTrigger ?? null;
 
-    useEffect(() => {
-        if (active) document.body.style.overflow = 'hidden'
-        else document.body.style.overflow = ''
-        return () => { document.body.style.overflow = '' }
-    }, [active])
+            // background word drifts, and its outline fills in as the pan completes
+            gsap.to(".w-ghost", { xPercent: -45, ease: "none", scrollTrigger: st });
+            gsap.fromTo(".w-ghost", { opacity: 0.55 }, { opacity: 1, ease: "none", scrollTrigger: st });
 
-    useOutsideClick(modalRef, () => setActive(null))
+            // where a slide's entrance fires: first slide on arrival, the rest as they slide in
+            const when = (slide: HTMLElement, first: boolean) =>
+                first ? { trigger: ref.current, start: "top 60%" } : { trigger: slide, containerAnimation: pan, start: "left 72%", toggleActions: "play none none reverse" };
 
-    type ProjectWithUrls = (typeof activeProjects)[number] & { githubUrls?: string[] }
-    const p = active as ProjectWithUrls | null
+            // continuous scrub tied to a slide's own travel across the viewport
+            const travel = (slide: HTMLElement, start: string, end: string) => ({ trigger: slide, containerAnimation: pan, start, end, scrub: true });
+
+            gsap.utils.toArray<HTMLElement>(".w-slide").forEach((a, i) => {
+                const q = gsap.utils.selector(a);
+                const first = i === 0;
+                const split = SplitText.create(q(".w-h")[0], { type: "chars", charsClass: "inline-block" });
+
+                // entrance: one orchestrated sequence per project
+                gsap.timeline({ scrollTrigger: when(a, first), delay: first ? 0.15 : 0, defaults: { ease: "expo.out" } })
+                    .from(q(".w-num"), { opacity: 0, x: -24, duration: 0.8 })
+                    .from(split.chars, { yPercent: 115, rotate: 7, transformOrigin: "0% 100%", duration: 1.4, stagger: 0.025 }, 0.05)
+                    .from(q(".w-rule"), { scaleX: 0, transformOrigin: "left", duration: 1.6 }, 0.25)
+                    .from(q(".w-meta dl > *, .w-meta > div"), { opacity: 0, x: 28, duration: 0.9, stagger: 0.05 }, 0.3)
+                    .fromTo(
+                        q(".w-frame"),
+                        { clipPath: "inset(0 100% 0 0)", y: 60, filter: "blur(14px)" },
+                        { clipPath: "inset(0 0% 0 0)", y: 0, filter: "blur(0px)", duration: 1.5, stagger: 0.14, clearProps: "filter" },
+                        0.35,
+                    )
+                    .from(q(".w-cap"), { opacity: 0, y: 14, duration: 0.8, stagger: 0.14 }, 0.9);
+
+                // exit: the heading blurs and recedes, the screenshots shrink away
+                gsap.to(q(".w-head"), { opacity: 0.1, x: -140, filter: "blur(10px)", ease: "none", scrollTrigger: travel(a, "left 0%", "right 0%") });
+                gsap.to(q(".w-shots"), { opacity: 0.25, scale: 0.9, ease: "none", scrollTrigger: travel(a, "left 0%", "right 0%") });
+
+                // depth: each screenshot drifts at its own speed while the slide crosses the screen
+                q(".w-fig").forEach((f, k) => {
+                    if (window.innerWidth < 640) return;
+                    gsap.fromTo(f, { x: (k + 1) * 10 }, { x: (k + 1) * -10, ease: "none", scrollTrigger: travel(a, "left right", "right left") });
+                });
+            });
+
+            // closing slide
+            const end = gsap.utils.toArray<HTMLElement>(".w-end")[0];
+            const split = SplitText.create(".w-end-h", { type: "chars", charsClass: "inline-block" });
+            gsap.timeline({ scrollTrigger: { trigger: end, containerAnimation: pan, start: "left 65%", toggleActions: "play none none reverse" }, defaults: { ease: "expo.out" } })
+                .from(split.chars, { yPercent: 115, rotate: 6, transformOrigin: "0% 100%", duration: 1.4, stagger: 0.04 })
+                .from(".w-end-btn", { scale: 0, rotate: -120, duration: 1.2 }, 0.3)
+                .from(".w-end-t", { opacity: 0, x: -16, duration: 0.9 }, 0.5);
+        }, ref);
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+        return () => ctx.revert();
+    }, []);
 
     return (
-        <section ref={ref} className="relative min-h-screen flex items-center justify-center px-6 py-24 overflow-hidden pointer-events-none">
-            <div ref={bgRef} className="pointer-events-none absolute inset-0 opacity-[0.03]"
-                style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, hsl(var(--secondary)) 0%, transparent 50%), radial-gradient(circle at 80% 50%, hsl(var(--primary)) 0%, transparent 50%)' }}
-            />
-
-            <AnimatePresence>
-                {active && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        className="fixed inset-0 bg-background/80 h-full w-full z-50 pointer-events-auto" onClick={() => setActive(null)}
-                    />
-                )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-                {active && p && (
-                    <div className="fixed inset-0 grid place-items-center z-[100] pointer-events-auto">
-                        <motion.button
-                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.05 } }}
-                            className="fixed top-4 right-4 flex items-center justify-center bg-background border border-border rounded-full h-8 w-8 z-[110] hover:bg-muted transition-colors"
-                            onClick={() => setActive(null)}
-                        >
-                            <CloseIcon />
-                        </motion.button>
-                        <motion.div layoutId={`card-${p.title}-${id}`} ref={modalRef}
-                            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%] flex flex-col bg-card sm:rounded-3xl overflow-hidden border border-border/40"
-                        >
-                            <motion.div layoutId={`image-${p.title}-${id}`}>
-                                <img width={200} height={200} src={p.cover} alt=""
-                                    className="w-full h-64 lg:h-72 sm:rounded-tr-lg sm:rounded-tl-lg object-cover object-top" loading="lazy"
-                                />
-                            </motion.div>
-                            <div className="flex-1 overflow-auto">
-                                <div className="flex justify-between items-start p-4 pb-2">
-                                    <div>
-                                        <motion.h3 layoutId={`title-${p.title}-${id}`} className="font-medium text-foreground text-base">
-                                            {p.title}
-                                        </motion.h3>
-                                        <span className="inline-block mt-1 text-[10px] font-mono px-2 py-0.5 rounded bg-muted/30 text-muted-foreground/60 border border-border/20">
-                                            {p.period}
-                                        </span>
-                                    </div>
-                                    <div className="flex gap-2">
-                                        {p.liveUrl && (
-                                            <LinkPreview url={p.liveUrl}>
-                                                <motion.a layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                                    href={p.liveUrl} target="_blank" rel="noopener noreferrer"
-                                                    className="px-3 py-2 text-xs rounded-full font-bold bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
-                                                >
-                                                    Live
-                                                </motion.a>
-                                            </LinkPreview>
-                                        )}
-                                        {(() => {
-                                            const urls = p?.githubUrls?.length ? p.githubUrls : (p?.githubUrl ? [p.githubUrl] : [])
-                                            return urls.map((url, gi) => (
-                                                <motion.a key={gi} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                                    href={url} target="_blank" rel="noopener noreferrer"
-                                                    className="px-3 py-2 text-xs rounded-full font-bold bg-muted text-muted-foreground hover:bg-muted/80 transition-colors"
-                                                >
-                                                    GitHub{urls.length > 1 ? ` #${gi + 1}` : ''}
-                                                </motion.a>
-                                            ))
-                                        })()}
-                                    </div>
-                                </div>
-                                <div className="px-4 pb-6">
-                                    <motion.p layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                        className="text-muted-foreground text-sm leading-relaxed"
+        <section ref={ref} id="work" className="relative h-svh overflow-hidden bg-ink text-paper">
+            <div
+                aria-hidden
+                className="w-ghost absolute left-[2vw] top-1/2 -translate-y-1/2 whitespace-nowrap font-extrabold leading-none tracking-[-0.05em] pointer-events-none select-none z-0"
+                style={{ fontSize: "34vw", color: "transparent", WebkitTextStroke: "1px rgba(239,235,227,.5)" }}
+            >
+                Selected
+            </div>
+            <div ref={track} className="relative z-[1] flex h-full w-max">
+                {PROJECTS.map((p, i) => (
+                    <article key={p.slug} className="w-slide w-screen h-full shrink-0 px-[var(--m)] pt-20 sm:pt-28 pb-20 grid grid-cols-12 gap-x-[var(--gap)] gap-y-5 md:gap-y-8 content-center">
+                        <div className="w-head col-span-12 md:col-span-8">
+                            <p className="w-num text-sm text-gold mb-3">{String(i + 1).padStart(2, "0")}</p>
+                            <h2 className="w-h overflow-hidden pb-[0.08em] font-extrabold leading-[0.94] tracking-[-0.045em]" style={{ fontSize: "clamp(40px,5.4vw,92px)" }}>
+                                {p.title}
+                            </h2>
+                            <span className="w-rule mt-4 block h-0.5 w-24 bg-gold" />
+                        </div>
+                        <div className="w-meta w-head col-span-12 md:col-span-4 self-end">
+                            <dl className="text-sm grid grid-cols-[4.5rem_1fr] sm:grid-cols-2 gap-y-1">
+                                <dt className="opacity-50">Role</dt>
+                                <dd>{p.role}</dd>
+                                <dt className="opacity-50">Stack</dt>
+                                <dd>{p.stack}</dd>
+                                <dt className="opacity-50 max-sm:[@media(max-height:700px)]:hidden">Year</dt>
+                                <dd className="max-sm:[@media(max-height:700px)]:hidden">{p.year}</dd>
+                                <dt className="opacity-50">Status</dt>
+                                <dd className="text-gold">{p.status}</dd>
+                            </dl>
+                            <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+                                <Link
+                                    to="/work/$slug"
+                                    params={{ slug: p.slug }}
+                                    className="cursor-target inline-flex items-center gap-2 border border-current/35 px-4 py-2 no-underline text-inherit hover:bg-paper hover:text-ink transition-colors"
+                                >
+                                    Case study <span aria-hidden>↗</span>
+                                </Link>
+                                {p.liveUrl && (
+                                    <a
+                                        href={p.liveUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="cursor-target inline-flex items-center gap-2 border border-gold/60 text-gold px-4 py-2 no-underline hover:bg-gold hover:text-ink transition-colors"
                                     >
-                                        {p.desc}
-                                    </motion.p>
-                                    <div className="flex flex-wrap gap-1.5 mt-3">
-                                        {p.techs.map((t) => (
-                                            <Tooltip key={t} content={TECH_DESCRIPTIONS[t] || t} containerClassName="text-muted-foreground">
-                                                <span className={`text-[10px] font-mono px-2 py-1 rounded bg-gradient-to-br ${TECH_COLORS[t] || 'from-muted/40 to-muted/20'} border border-border/30 cursor-default hover:border-accent/30 transition-colors`}>
-                                                    {t}
-                                                </span>
-                                            </Tooltip>
-                                        ))}
-                                    </div>
-                                </div>
+                                        Live site <span aria-hidden>↗</span>
+                                    </a>
+                                )}
                             </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>
-
-            <div className="relative z-10 w-full max-w-6xl mx-auto space-y-16 pointer-events-auto">
-                <div className="text-center space-y-3">
-                    <p className="text-xs tracking-[0.25em] text-muted-foreground/30 uppercase font-mono">
-                        <span className="text-accent">$</span> projects
-                    </p>
-                    <h2 className="text-[clamp(28px,5vw,56px)] font-black leading-[1.05] tracking-tight text-foreground">
-                        What I&apos;ve Built
-                    </h2>
-                    <div className="flex justify-center gap-1.5 mt-3">
-                        <span className="w-6 h-0.5 rounded-full bg-accent/60" />
-                        <span className="w-6 h-0.5 rounded-full bg-primary/40" />
-                        <span className="w-6 h-0.5 rounded-full bg-secondary/40" />
-                    </div>
-                    <p className="text-xs text-muted-foreground/40 font-mono max-w-md mx-auto">
-                        Selected projects — click any card for details
-                    </p>
-                </div>
-
-                <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-                    {activeProjects.map((proj) => {
-                        const p2 = proj as typeof proj & { githubUrls?: string[] }
-                        return (
-                            <motion.div layoutId={`card-${p2.title}-${id}`} key={p2.title}
-                                onClick={() => setActive(p2)}
-                                className="project-card cursor-target p-4 flex flex-col bg-card/20 border border-border/20 hover:border-accent/20 rounded-xl cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/5"
-                            >
-                                <div className="flex gap-4 flex-col w-full">
-                                    <motion.div layoutId={`image-${p2.title}-${id}`}>
-                                        <div className="relative h-48 rounded-lg overflow-hidden bg-muted/20">
-                                            <img width={400} height={192} src={p2.cover} alt=""
-                                                className="h-full w-full object-cover object-top" loading="lazy"
-                                            />
-                                            <span className="absolute top-2 left-2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-card/80 text-muted-foreground/70 border border-border/30 backdrop-blur-sm">
-                                                {p2.period}
-                                            </span>
-                                            {p2.liveUrl && (
-                                                <span className="absolute top-2 right-2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-secondary/80 text-secondary-foreground border border-secondary/40 flex items-center gap-1">
-                                                    <span className="w-1 h-1 rounded-full bg-green-400 inline-block" />
-                                                    live
-                                                </span>
-                                            )}
-                                        </div>
-                                    </motion.div>
-                                    <div className="flex justify-center items-center flex-col gap-1.5">
-                                        <motion.h3 layoutId={`title-${p2.title}-${id}`} className="font-medium text-foreground text-center text-base">
-                                            {p2.title}
-                                        </motion.h3>
-                                        <motion.p layoutId={`desc-${p2.title}-${id}`} className="text-muted-foreground text-center text-xs leading-relaxed line-clamp-2">
-                                            {p2.desc}
-                                        </motion.p>
-                                        <div className="flex flex-wrap justify-center gap-1.5 mt-1">
-                                            {p2.techs.slice(0, 3).map((t) => (
-                                                <span key={t} className={`text-[9px] font-mono px-1.5 py-0.5 rounded bg-gradient-to-br ${TECH_COLORS[t] || 'from-muted/30 to-muted/10'} border border-border/20 text-muted-foreground/70`}>
-                                                    {t}
-                                                </span>
-                                            ))}
-                                            {p2.techs.length > 3 && (
-                                                <span className="text-[9px] font-mono px-1.5 py-0.5 text-muted-foreground/40">
-                                                    +{p2.techs.length - 3}
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        )
-                    })}
-                </div>
-
-                <div className="text-center space-y-4 pt-8">
-                    <div className="flex items-center justify-center gap-3">
-                        <span className="h-px w-6 bg-accent/20" />
-                        <p className="text-xs tracking-[0.25em] text-muted-foreground/30 uppercase font-mono">
-                            <span className="text-accent">$</span> design work
-                        </p>
-                        <span className="h-px w-6 bg-accent/20" />
-                    </div>
-                    <h3 className="text-[clamp(20px,4vw,40px)] font-black leading-[1.05] tracking-tight text-foreground">
-                        Graphics <span className="text-accent/70">Preview</span>
-                    </h3>
-                    <p className="text-xs text-muted-foreground/50 font-mono max-w-xs mx-auto leading-relaxed">
-                        Design isn&apos;t ornament — it&apos;s intent. Every pixel placed to
-                        communicate, guide, or delight.
-                    </p>
-                </div>
-
-                <div>
-                    <DraggableCardContainer ref={cardContainerRef}
-                        className="relative w-full h-[32rem] rounded-xl border border-border/5 bg-muted/[0.02]"
-                    >
-                        {graphicsCards.map((g, i) => {
-                                const rots = ['-rotate-2', 'rotate-1', 'rotate-3', '-rotate-1', 'rotate-4', '-rotate-3', 'rotate-2']
-                                const isVideo = g.type === 'video'
-                                return (
-                                    <DraggableCardBody key={g.id}
-                                        dragConstraintsRef={cardContainerRef}
-                                        className={`cursor-grab cursor-target active:cursor-grabbing absolute p-0 w-40 sm:w-52 ${rots[i]}`}
-                                        style={{ top: `${10 + (i * 11) % 70}%`, left: `${6 + (i * 17) % 80}%` }}
+                        </div>
+                        <div className="w-shots col-span-12 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-[var(--gap)]">
+                            {p.shots.map((s, k) => (
+                                <figure key={s} className={`w-fig m-0 min-w-0 ${k === 0 ? "col-span-2 sm:col-span-1" : ""}`}>
+                                    <Link
+                                        to="/work/$slug"
+                                        params={{ slug: p.slug }}
+                                        data-cursor="View"
+                                        className={`w-frame group/shot relative block aspect-video ${k === 0 ? "max-sm:max-h-[22svh]" : "max-sm:max-h-[11svh]"} overflow-hidden border border-current/25 no-underline text-inherit`}
+                                        aria-label={`View ${p.title} case study`}
                                     >
-                                        {isVideo ? (
-                                            <video src={g.src} className="pointer-events-none w-full h-full object-contain" muted loop autoPlay playsInline />
+                                        {p.images?.[k] ? (
+                                            <img
+                                                src={p.images[k]}
+                                                alt={s}
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="w-pan absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/shot:scale-[1.03]"
+                                            />
                                         ) : (
-                                            <img src={g.src} alt={g.title} className="pointer-events-none w-full h-full object-contain" loading="lazy" />
+                                            <div className="w-pan absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(128,128,128,.2)_0_9px,transparent_9px_18px)]" />
                                         )}
-                                        <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/70 to-transparent p-2 pt-6">
-                                            <p className="text-[10px] font-semibold text-white drop-shadow-sm leading-tight">{g.title}</p>
-                                        </div>
-                                    </DraggableCardBody>
-                                )
-                            })
-                        }
-                    </DraggableCardContainer>
-                </div>
+                                    </Link>
+                                    <figcaption className="w-cap hidden sm:flex gap-3 mt-2.5 pt-2 border-t border-current text-sm">
+                                        <b className="text-gold font-semibold">{String(k + 1).padStart(2, "0")}</b>
+                                        {s}
+                                    </figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </article>
+                ))}
 
-                <div className="flex items-center justify-center gap-6 text-xs font-mono">
-                    <p className="text-muted-foreground/40">
-                        <span className="text-accent/40">▸</span> more projects on{' '}
-                        <a href="https://github.com/ABritex" target="_blank" rel="noopener noreferrer"
-                            className="cursor-target text-accent/60 hover:text-accent underline underline-offset-2 transition-colors"
+                <a href="/work" data-cursor="Open" className="w-end cursor-target group w-screen h-full shrink-0 px-[var(--m)] flex flex-col items-start justify-center gap-6">
+                    <span className="w-end-h block overflow-hidden font-extrabold leading-[0.9] tracking-[-0.055em] pb-[0.06em]" style={{ fontSize: "min(13vw,24svh)" }}>
+                        All work
+                    </span>
+                    <span className="flex items-center gap-4 text-[15px]">
+                        <span className="w-end-btn grid size-14 place-items-center rounded-full border border-current text-xl transition-all duration-500 group-hover:bg-gold group-hover:text-ink group-hover:border-gold group-hover:rotate-45">
+                            ↗
+                        </span>
+                        <span className="w-end-t">Every project and case study</span>
+                    </span>
+                </a>
+            </div>
+            <div className="absolute inset-x-[var(--m)] bottom-6 z-10 flex items-end gap-6 text-sm">
+                <span ref={cnt} className="w-20 shrink-0 font-semibold tabular-nums">
+                    1 / {PROJECTS.length}
+                </span>
+                <div className="flex flex-1 gap-3">
+                    {PROJECTS.map((p, j) => (
+                        <button
+                            key={p.slug}
+                            ref={(el) => {
+                                tabs.current[j] = el;
+                            }}
+                            type="button"
+                            data-active={j === 0}
+                            aria-label={`Go to ${p.title}`}
+                            onClick={() => goTo(j / PROJECTS.length)}
+                            className="cursor-target flex-1 py-3 sm:pb-0 sm:pt-2 text-left opacity-40 transition-opacity duration-500 data-[active=true]:opacity-100"
                         >
-                            GitHub
-                        </a>
-                    </p>
-                    <a href="/show-case"
-                        className="cursor-target px-5 py-2 rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-all font-semibold"
-                    >
-                        full showcase →
-                    </a>
+                            <span className="mb-2 hidden truncate sm:block">
+                                <span className="mr-2 text-gold">{String(j + 1).padStart(2, "0")}</span>
+                                {p.title}
+                            </span>
+                            <span className="block h-0.5 bg-current/25">
+                                <b
+                                    ref={(el) => {
+                                        fills.current[j] = el;
+                                    }}
+                                    className="block h-0.5 origin-left scale-x-0 bg-gold"
+                                />
+                            </span>
+                        </button>
+                    ))}
                 </div>
+                <button
+                    ref={skip}
+                    type="button"
+                    onClick={skipAll}
+                    className="cursor-target shrink-0 border border-current px-4 py-2 font-semibold transition-[opacity,background-color,color] duration-500 hover:bg-paper hover:text-ink"
+                >
+                    Skip work ↓
+                </button>
             </div>
         </section>
-    )
-}
-
-function CloseIcon() {
-    return (
-        <motion.svg initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.05 } }}
-            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            className="h-4 w-4 text-foreground"
-        >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-            <path d="M18 6l-12 12" />
-            <path d="M6 6l12 12" />
-        </motion.svg>
-    )
+    );
 }

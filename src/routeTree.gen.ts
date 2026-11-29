@@ -16,7 +16,10 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShowCaseRouteImport } from './routes/show-case'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
-import { Route as ArticlesDevJourneyRouteImport } from './routes/articles/dev-journey'
+import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
+import { Route as GalleryIndexRouteImport } from './routes/gallery/index'
+import { Route as WorkIndexRouteImport } from './routes/work/index'
+import { Route as WorkSlugRouteImport } from './routes/work/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,9 +56,24 @@ const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
   path: '/articles/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArticlesDevJourneyRoute = ArticlesDevJourneyRouteImport.update({
-  id: '/articles/dev-journey',
-  path: '/articles/dev-journey',
+const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryIndexRoute = GalleryIndexRouteImport.update({
+  id: '/gallery/',
+  path: '/gallery/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -66,8 +84,11 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/show-case': typeof ShowCaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/articles/dev-journey': typeof ArticlesDevJourneyRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/articles/': typeof ArticlesIndexRoute
+  '/gallery/': typeof GalleryIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,8 +97,11 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/show-case': typeof ShowCaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/articles/dev-journey': typeof ArticlesDevJourneyRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/articles': typeof ArticlesIndexRoute
+  '/gallery': typeof GalleryIndexRoute
+  '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,8 +111,11 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/show-case': typeof ShowCaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/articles/dev-journey': typeof ArticlesDevJourneyRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/articles/': typeof ArticlesIndexRoute
+  '/gallery/': typeof GalleryIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,8 +126,11 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/show-case'
     | '/sitemap.xml'
-    | '/articles/dev-journey'
+    | '/articles/$slug'
+    | '/work/$slug'
     | '/articles/'
+    | '/gallery/'
+    | '/work/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -109,8 +139,11 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/show-case'
     | '/sitemap.xml'
-    | '/articles/dev-journey'
+    | '/articles/$slug'
+    | '/work/$slug'
     | '/articles'
+    | '/gallery'
+    | '/work'
   id:
     | '__root__'
     | '/'
@@ -119,8 +152,11 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/show-case'
     | '/sitemap.xml'
-    | '/articles/dev-journey'
+    | '/articles/$slug'
+    | '/work/$slug'
     | '/articles/'
+    | '/gallery/'
+    | '/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -130,8 +166,11 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShowCaseRoute: typeof ShowCaseRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  ArticlesDevJourneyRoute: typeof ArticlesDevJourneyRoute
+  ArticlesSlugRoute: typeof ArticlesSlugRoute
+  WorkSlugRoute: typeof WorkSlugRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
+  GalleryIndexRoute: typeof GalleryIndexRoute
+  WorkIndexRoute: typeof WorkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -185,11 +224,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticlesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/articles/dev-journey': {
-      id: '/articles/dev-journey'
-      path: '/articles/dev-journey'
-      fullPath: '/articles/dev-journey'
-      preLoaderRoute: typeof ArticlesDevJourneyRouteImport
+    '/articles/$slug': {
+      id: '/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery/': {
+      id: '/gallery/'
+      path: '/gallery'
+      fullPath: '/gallery/'
+      preLoaderRoute: typeof GalleryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$slug': {
+      id: '/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -202,8 +262,11 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShowCaseRoute: ShowCaseRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  ArticlesDevJourneyRoute: ArticlesDevJourneyRoute,
+  ArticlesSlugRoute: ArticlesSlugRoute,
+  WorkSlugRoute: WorkSlugRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
+  GalleryIndexRoute: GalleryIndexRoute,
+  WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

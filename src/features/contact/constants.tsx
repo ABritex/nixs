@@ -20,16 +20,25 @@ export const CONTACT_LINKS = [
         icon: "/icons/github.svg",
         color: "accent" as const,
         command: "open github",
-        iconClassName: "dark:invert",
+        iconClassName: "",
     },
     {
         label: "YouTube",
-        value: "youtube.com/@ABr1tex",
-        href: "https://www.youtube.com/@ABr1tex",
+        value: "youtube.com/@nyxi4m",
+        href: "https://www.youtube.com/@nyxi4m",
         icon: "/icons/youtube.svg",
         color: "secondary" as const,
         command: "open youtube",
-        iconClassName: "dark:invert",
+        iconClassName: "",
+    },
+    {
+        label: "LinkedIn",
+        value: "linkedin.com/in/nixs",
+        href: "https://www.linkedin.com/in/nixs/",
+        icon: "/icons/linkedin.svg",
+        color: "primary" as const,
+        command: "open linkedin",
+        iconClassName: "",
     },
     {
         label: "Facebook",
@@ -38,7 +47,7 @@ export const CONTACT_LINKS = [
         icon: "/icons/facebook.svg",
         color: "primary" as const,
         command: "open facebook",
-        iconClassName: "dark:invert",
+        iconClassName: "",
     },
     {
         label: "X (Twitter)",
@@ -47,7 +56,7 @@ export const CONTACT_LINKS = [
         icon: "/icons/x.svg",
         color: "accent" as const,
         command: "open x",
-        iconClassName: "dark:invert",
+        iconClassName: "",
     },
 ];
 

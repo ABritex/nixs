@@ -1,76 +1,77 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from '#/lib/gsap'
-import { PERSON } from '#/constants/personal'
-import { SOCIALS } from '../constants'
+import { useEffect, useRef } from "react";
+import { gsap } from "#/lib/gsap";
+import { PERSON } from "#/constants/personal";
+import { SOCIALS } from "#/constants/socials";
+import { useSectionTheme } from "../use-section-theme";
+import Magnet from "#/components/interactive/magnet";
+import AboutStrip from "./about-strip";
+import { ContactForm } from "#/features/contact/contact-form";
 
 export default function ContactSection() {
-    const ref = useRef<HTMLDivElement>(null)
-    const badgeRef = useRef<HTMLParagraphElement>(null)
-    const headingRef = useRef<HTMLHeadingElement>(null)
-    const descRef = useRef<HTMLParagraphElement>(null)
-    const ctaRef = useRef<HTMLDivElement>(null)
-    const socialsRef = useRef<HTMLDivElement>(null)
-    const footerRef = useRef<HTMLParagraphElement>(null)
+    const ref = useRef<HTMLElement>(null);
+    useSectionTheme(ref, "#0f2f2c", "#efebe3");
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-
-            tl.fromTo(badgeRef.current, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 })
-            tl.fromTo(headingRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, '-=0.1')
-            tl.fromTo(descRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, '-=0.1')
-            tl.fromTo(ctaRef.current?.children ?? [], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.07 }, '-=0.05')
-            tl.fromTo(socialsRef.current?.children ?? [], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.05 }, '-=0.05')
-            tl.fromTo(footerRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3 }, '-=0')
-        }, ref)
-
-        return () => ctx.revert()
-    }, [])
+            const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top 60%" }, defaults: { ease: "expo.out" } });
+            tl.from(".c-line", { yPercent: 115, duration: 1.4, stagger: 0.12 }).from(".c-fade", { opacity: 0, y: 16, duration: 0.9, stagger: 0.06 }, 0.5);
+            gsap.to(".c-ghost", { xPercent: -30, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom bottom", scrub: true } });
+        }, ref);
+        return () => ctx.revert();
+    }, []);
 
     return (
-        <section ref={ref} className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pointer-events-none">
-            <div className="relative z-10 w-full max-w-3xl mx-auto text-center space-y-8 md:space-y-10 pointer-events-auto">
-                <p ref={badgeRef} className="text-xs tracking-[0.25em] text-muted-foreground/50 uppercase font-mono">
-                    <span className="text-accent">$</span> contact
-                </p>
-                <h2 ref={headingRef} className="text-[clamp(32px,6vw,64px)] font-black leading-[1.05] tracking-tight text-foreground">
-                    Let&apos;s build it together
-                </h2>
-                <div className="flex justify-center gap-1.5">
-                    <span className="w-6 h-0.5 rounded-full bg-accent/60" />
-                    <span className="w-6 h-0.5 rounded-full bg-primary/40" />
-                    <span className="w-6 h-0.5 rounded-full bg-secondary/40" />
-                </div>
-                <p ref={descRef} className="text-sm md:text-base text-muted-foreground/70 leading-relaxed max-w-lg mx-auto font-mono">
-                    Whether it&apos;s a full-stack system, a design refresh, or just talking tech — I&apos;m always open to connecting.
-                </p>
-                <div ref={ctaRef} className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-                    <a href={`mailto:${PERSON.email}`}
-                        className="cursor-target px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-all font-mono"
-                    >
-                        Send Email
-                    </a>
-                    <a href="/contact-me"
-                        className="cursor-target px-6 py-3 rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-accent/50 text-sm font-semibold transition-all font-mono"
-                    >
-                        contact form →
-                    </a>
-                </div>
-                <div ref={socialsRef} className="flex items-center justify-center gap-5 pt-1">
-                    {SOCIALS.map((s) => (
-                        <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer"
-                            className="cursor-target text-muted-foreground/40 hover:text-foreground transition-colors"
+        <section ref={ref} id="contact" className="relative min-h-svh flex flex-col justify-between overflow-hidden pt-28">
+            <span
+                aria-hidden
+                className="c-ghost ghost-text pointer-events-none absolute bottom-10 left-0 whitespace-nowrap font-extrabold leading-none tracking-[-0.05em] select-none"
+                style={{ fontSize: "30vw" }}
+            >
+                HELLO
+            </span>
+            <div className="relative grid grid-cols-12 gap-x-[var(--gap)] gap-y-12 px-[var(--m)] items-end">
+                <div className="col-span-12 lg:col-span-5">
+                    <h2 className="font-extrabold leading-[0.92] tracking-[-0.055em] mb-8" style={{ fontSize: "min(8vw,14svh)" }}>
+                        {["Let's build", "something."].map((l) => (
+                            <span key={l} className="block overflow-hidden pb-[0.06em]">
+                                <span className="c-line block">{l}</span>
+                            </span>
+                        ))}
+                    </h2>
+                    <p className="c-fade max-w-md text-base sm:text-lg leading-relaxed text-paper/70 mb-8">
+                        Have a project, collaboration, or opportunity in mind? Send the details and I’ll reply within 24–48 hours.
+                    </p>
+                    <Magnet padding={40} magnetStrength={4}>
+                        <a
+                            href={`mailto:${PERSON.email}`}
+                            className="c-fade cursor-target group relative inline-block overflow-hidden pb-[0.16em] font-bold tracking-[-0.05em] leading-none"
+                            style={{ fontSize: "min(3.2vw,7svh)" }}
                         >
-                            <img src={s.icon} alt={s.label} className="w-5 h-5 dark:invert opacity-60 hover:opacity-100 transition-opacity" />
-                            <span className="sr-only">{s.label}</span>
+                            {PERSON.email}
+                            <u className="absolute inset-x-0 bottom-[0.04em] h-0.5 bg-gold origin-left scale-x-[0.18] group-hover:scale-x-100 transition-transform duration-700 ease-[cubic-bezier(.7,0,.2,1)]" />
+                        </a>
+                    </Magnet>
+                </div>
+                <div className="c-fade col-span-12 lg:col-span-6 lg:col-start-7">
+                    <ContactForm />
+                </div>
+            </div>
+            <AboutStrip />
+            <div className="relative flex justify-between items-center gap-4 mt-8 px-[var(--m)] pt-4 pb-6 border-t border-current/25 text-sm">
+                <div className="flex gap-6">
+                    {SOCIALS.map((s) => (
+                        <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" className="cursor-target hover:text-gold transition-colors">
+                            {s.label}
                         </a>
                     ))}
                 </div>
-                <p ref={footerRef} className="text-xs text-muted-foreground/40 font-mono pt-8">
-                    <span className="text-accent/60">$</span> {PERSON.name.toLowerCase()} &copy; {new Date().getFullYear()}
-                    <span className="inline-block w-2 h-4 bg-accent/60 animate-pulse ml-2 align-middle" />
-                </p>
+                <span className="hidden sm:inline opacity-60">
+                    © {new Date().getFullYear()} {PERSON.name}
+                </span>
+                <a href="#top" className="cursor-target border border-current px-4 py-2 font-semibold hover:bg-paper hover:text-deep transition-colors">
+                    Back to top ↑
+                </a>
             </div>
         </section>
-    )
+    );
 }
