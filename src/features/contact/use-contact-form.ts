@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { trackEvent } from "#/lib/analytics";
 import { CONTACT_COOLDOWN_MS, CONTACT_COOLDOWN_STORAGE_KEY } from "./constants";
 import { sendContactEmail } from "./send-contact-email";
 
@@ -74,6 +75,7 @@ export function useContactForm() {
             setState("loading");
             try {
                 await sendContactEmail({ data: form });
+                trackEvent("generate_lead", { form: "contact", subject: form.subject || "unknown" });
                 setState("success");
                 setForm(EMPTY_FORM);
                 const newCooldownEnd = Date.now() + CONTACT_COOLDOWN_MS;

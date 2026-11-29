@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "#/lib/gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PERSON } from "#/constants/personal";
+import { trackEvent } from "#/lib/analytics";
 import { useSectionTheme } from "../use-section-theme";
 import Magnet from "#/components/interactive/magnet";
 import TechProximityText from "#/components/interactive/tech-proximity-text";
@@ -79,6 +80,7 @@ export default function HeroSection() {
                                 href="/resume-abeleda-nicholas.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => trackEvent("file_download", { file_name: "resume-abeleda-nicholas.pdf", link_text: "Resume" })}
                                 className="cursor-target inline-flex items-center gap-2 border border-current px-5 py-3 hover:bg-ink hover:text-paper transition-colors"
                             >
                                 Resume <span aria-hidden>↗</span>

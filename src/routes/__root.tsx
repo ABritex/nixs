@@ -11,6 +11,7 @@ import { RouteLoader } from "#/components/layout/route-loader";
 import { CustomScrollbar } from "#/components/layout/custom-scrollbar";
 import Noise from "#/components/effects/noise";
 import SplashCursor from "#/components/splash-cursor";
+import { CookieConsent } from "#/components/layout/cookie-consent";
 
 export const Route = createRootRoute({
     notFoundComponent: NotFound,
@@ -42,15 +43,6 @@ export const Route = createRootRoute({
             { rel: "stylesheet", href: appCss },
         ],
         scripts: [
-            {
-                src: "https://www.googletagmanager.com/gtm.js?id=GTM-5KJHDL5T",
-                async: true,
-            },
-            {
-                children: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
-            },
             {
                 type: "application/ld+json",
                 children: safeJsonLd({
@@ -141,6 +133,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                         <ErrorBoundary>{children}</ErrorBoundary>
                     </main>
                 )}
+                <CookieConsent />
                 <Scripts />
             </body>
         </html>
