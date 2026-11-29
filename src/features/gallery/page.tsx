@@ -190,6 +190,7 @@ export function GalleryPage() {
                                                 alt={g.title}
                                                 loading="lazy"
                                                 decoding="async"
+                                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                                 className="block h-auto w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.02]"
                                             />
                                         ) : (

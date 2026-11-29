@@ -116,6 +116,7 @@ export function webPageJsonLd({
         description,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#person` },
+        ...(type === "ProfilePage" ? { mainEntity: { "@id": `${SITE_URL}/#person` } } : {}),
         inLanguage: "en-US",
     };
 }

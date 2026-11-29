@@ -397,7 +397,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 className={`staggered-menu-header fixed top-0 left-0 w-full flex items-center justify-between p-[2em] bg-transparent pointer-events-none z-[70] ${open ? "" : "mix-blend-difference text-white"}`}
                 aria-label="Main navigation header"
             >
-                <div className="sm-logo flex items-center select-none pointer-events-auto" aria-label="Logo">
+                <div className="sm-logo flex items-center select-none pointer-events-auto">
                     {logo ?? (
                         <img src={logoUrl || "/src/assets/logos/reactbits-gh-white.svg"} alt="Logo" className="sm-logo-img block h-8 w-auto object-contain" draggable={false} width={110} height={24} />
                     )}
@@ -465,6 +465,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                             color: panelTextColor,
                         }}
                         aria-hidden={!open}
+                        inert={!open}
                     >
                         <div className="sm-panel-inner flex-1 flex flex-col gap-5">
                             <ul className="sm-panel-list list-none m-0 p-0 flex flex-col gap-2" role="list" data-numbering={displayItemNumbering || undefined}>

@@ -18,13 +18,13 @@ export function WorkSlide({ project, index }: Props) {
             </div>
             <div className="w-meta w-head col-span-12 md:col-span-4 self-end">
                 <dl className="text-sm grid grid-cols-[4.5rem_1fr] sm:grid-cols-2 gap-y-1">
-                    <dt className="opacity-50">Role</dt>
+                    <dt className="opacity-65">Role</dt>
                     <dd>{project.role}</dd>
-                    <dt className="opacity-50">Stack</dt>
+                    <dt className="opacity-65">Stack</dt>
                     <dd>{project.stack}</dd>
-                    <dt className="opacity-50 max-sm:[@media(max-height:700px)]:hidden">Year</dt>
+                    <dt className="opacity-65 max-sm:[@media(max-height:700px)]:hidden">Year</dt>
                     <dd className="max-sm:[@media(max-height:700px)]:hidden">{project.year}</dd>
-                    <dt className="opacity-50">Status</dt>
+                    <dt className="opacity-65">Status</dt>
                     <dd className="text-gold">{project.status}</dd>
                 </dl>
                 <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
@@ -63,6 +63,7 @@ export function WorkSlide({ project, index }: Props) {
                                     alt={s}
                                     loading="lazy"
                                     decoding="async"
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
                                     className="w-pan absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/shot:scale-[1.03]"
                                 />
                             ) : (

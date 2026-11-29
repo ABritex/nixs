@@ -1,5 +1,5 @@
 import { HeadContent, Scripts, createRootRoute, useLocation } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import appCss from "../styles.css?url";
 
 import { cn } from "#/lib/utils";
@@ -42,6 +42,15 @@ export const Route = createRootRoute({
             { rel: "stylesheet", href: appCss },
         ],
         scripts: [
+            {
+                src: "https://www.googletagmanager.com/gtm.js?id=GTM-5KJHDL5T",
+                async: true,
+            },
+            {
+                children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+            },
             {
                 type: "application/ld+json",
                 children: safeJsonLd({
@@ -96,6 +105,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         if (lenis) lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     }, [pathname, hash]);
+    const [showSplash, setShowSplash] = useState(false);
+    useEffect(() => {
+        const finePointer = window.matchMedia("(pointer: fine)");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const update = () => setShowSplash(finePointer.matches && !reducedMotion.matches);
+        update();
+        finePointer.addEventListener("change", update);
+        reducedMotion.addEventListener("change", update);
+        return () => {
+            finePointer.removeEventListener("change", update);
+            reducedMotion.removeEventListener("change", update);
+        };
+    }, []);
+
     const isCustomChrome = pathname === "/" || pathname.startsWith("/work") || pathname.startsWith("/articles") || pathname === "/gallery" || pathname === "/contact-me";
 
     return (
@@ -106,7 +129,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <body>
                 <RouteLoader />
                 <CustomScrollbar />
-                <SplashCursor rainbow size={1.6} force={0.4} swirl={11} trail={1.6} intensity={0.36} shading={0.08} opacity={0.38} blendMode="soft-light" zIndex={55} />
+                {showSplash ? <SplashCursor rainbow size={1.6} force={0.4} swirl={11} trail={1.6} intensity={0.36} shading={0.08} opacity={0.38} blendMode="soft-light" zIndex={55} /> : null}
                 <Noise fixed opacity={0.1} size={1} fps={30} blendMode="soft-light" contrast={0.25} colored dust={0} scratches={0} scanlines={0} flicker={0} zIndex={70} />
                 {!isCustomChrome && <div className="fixed inset-0 z-0"></div>}
                 {isCustomChrome ? (

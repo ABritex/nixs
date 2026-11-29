@@ -10,7 +10,7 @@ export const Route = createFileRoute("/llms.txt")({
                     .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
                     .map(
                         (a) =>
-                            `- ${a.title}: ${SITE_URL}/articles/${a.slug}\n  - Published: ${a.publishedAt}${a.modifiedAt !== a.publishedAt ? `\n  - Updated: ${a.modifiedAt}` : ""}\n  - Topics: ${a.tags.join(", ")}`,
+                            `- [${a.title}](${SITE_URL}/articles/${a.slug})\n  - Published: ${a.publishedAt}${a.modifiedAt !== a.publishedAt ? `\n  - Updated: ${a.modifiedAt}` : ""}\n  - Topics: ${a.tags.join(", ")}`,
                     )
                     .join("\n");
 
@@ -19,16 +19,16 @@ export const Route = createFileRoute("/llms.txt")({
 > Nicholas Abeleda is a full-stack developer and designer based in the Philippines. He builds clean, performant web applications with modern tooling, specializing in React, TypeScript, Node.js, and PostgreSQL.
 
 ## Canonical
-- Website: ${SITE_URL}/
-- Sitemap: ${SITE_URL}/sitemap.xml
-- LLMs: ${SITE_URL}/llms.txt
+- [Website](${SITE_URL}/)
+- [Sitemap](${SITE_URL}/sitemap.xml)
+- [LLMs](${SITE_URL}/llms.txt)
 
 ## Primary Pages
-- Home: ${SITE_URL}/ — Portfolio overview, hero, timeline, and contact CTA.
-- Work: ${SITE_URL}/work — Selected projects and case studies.
-- Gallery: ${SITE_URL}/gallery — Graphic design, posters, branding, and visual work.
-- Articles: ${SITE_URL}/articles — Technical and career writing by Nicholas Abeleda.
-- Contact: ${SITE_URL}/contact-me — Direct contact form and collaboration details.
+- [Home](${SITE_URL}/): Portfolio overview, hero, timeline, and contact CTA.
+- [Work](${SITE_URL}/work): Selected projects and case studies.
+- [Gallery](${SITE_URL}/gallery): Graphic design, posters, branding, and visual work.
+- [Articles](${SITE_URL}/articles): Technical and career writing by Nicholas Abeleda.
+- [Contact](${SITE_URL}/contact-me): Direct contact form and collaboration details.
 
 ## Articles
 ${articles}
@@ -37,11 +37,11 @@ ${articles}
 - Name: Nicholas Abeleda
 - Role: Full-Stack Developer & Designer
 - Location: Philippines
-- Email: nicos.abeleda@gmail.com
-- GitHub: https://github.com/ABritex
-- YouTube: https://www.youtube.com/@nyxi4m
-- LinkedIn: https://www.linkedin.com/in/nixs/
-- X/Twitter: https://x.com/ABr1tex
+- Email: [nicos.abeleda@gmail.com](mailto:nicos.abeleda@gmail.com)
+- [GitHub](https://github.com/ABritex)
+- [YouTube](https://www.youtube.com/@nyxi4m)
+- [LinkedIn](https://www.linkedin.com/in/nixs/)
+- [X/Twitter](https://x.com/ABr1tex)
 
 ## Education
 - Occidental Mindoro State College — Bachelor of Science in Information Technology (2022–2026)
