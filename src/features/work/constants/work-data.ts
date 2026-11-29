@@ -40,8 +40,7 @@ export const WORK_PROJECTS: WorkProject[] = [
         ],
         tradeoffs:
             "An immersive, animation-heavy experience adds complexity and performance overhead, so motion and 3D elements had to be balanced carefully against load time and usability. A custom admin portal also takes more work up front than hardcoded content, but it gives long-term flexibility.",
-        outcome:
-            "Delivered a portfolio with an immersive, story-led landing page and an admin portal that lets the owner manage content directly, backed by NeonDB.",
+        outcome: "Delivered a portfolio with an immersive, story-led landing page and an admin portal that lets the owner manage content directly, backed by NeonDB.",
     },
     {
         slug: "mindful-companion",
@@ -187,10 +186,8 @@ export const WORK_PROJECTS: WorkProject[] = [
             "Visual documentation of OJT activities, including records processing, scanning, segregation, and BAC meeting proceedings",
             "Responsive layout for reading across desktop and mobile devices",
         ],
-        tradeoffs:
-            "Turning a narrative report into a website takes more effort than submitting a standard document, but it makes the work easier to present and gives the report a clearer structure.",
-        outcome:
-            "Created a web-based OJT portfolio that documents my 504-hour experience at the LGU Bids and Awards Committee in a more interactive and accessible format.",
+        tradeoffs: "Turning a narrative report into a website takes more effort than submitting a standard document, but it makes the work easier to present and gives the report a clearer structure.",
+        outcome: "Created a web-based OJT portfolio that documents my 504-hour experience at the LGU Bids and Awards Committee in a more interactive and accessible format.",
     },
 ];
 

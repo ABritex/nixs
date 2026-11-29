@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import appCss from "../styles.css?url";
 
 import { cn } from "#/lib/utils";
-import { SITE_BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_TWITTER, SITE_URL } from "#/lib/seo";
+import { SITE_BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_TWITTER, SITE_URL, safeJsonLd } from "#/lib/seo";
 
 import { ErrorBoundary } from "#/components/layout/error-boundary";
 import { NotFound } from "#/components/layout/not-found";
@@ -28,9 +28,7 @@ export const Route = createRootRoute({
             { name: "format-detection", content: "telephone=no" },
             { property: "og:site_name", content: SITE_BRAND },
             { property: "og:locale", content: "en_US" },
-            { property: "og:image:type", content: "image/jpeg" },
-            { property: "og:image:width", content: "1920" },
-            { property: "og:image:height", content: "1080" },
+            { property: "og:image:type", content: "image/png" },
             { name: "twitter:card", content: "summary_large_image" },
             { name: "twitter:site", content: SITE_TWITTER },
             { name: "twitter:creator", content: SITE_TWITTER },
@@ -46,7 +44,7 @@ export const Route = createRootRoute({
         scripts: [
             {
                 type: "application/ld+json",
-                children: JSON.stringify({
+                children: safeJsonLd({
                     "@context": "https://schema.org",
                     "@type": "WebSite",
                     "@id": `${SITE_URL}/#website`,
@@ -62,7 +60,7 @@ export const Route = createRootRoute({
             },
             {
                 type: "application/ld+json",
-                children: JSON.stringify({
+                children: safeJsonLd({
                     "@context": "https://schema.org",
                     "@type": "Person",
                     "@id": `${SITE_URL}/#person`,
@@ -112,7 +110,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 <Noise fixed opacity={0.1} size={1} fps={30} blendMode="soft-light" contrast={0.25} colored dust={0} scratches={0} scanlines={0} flicker={0} zIndex={70} />
                 {!isCustomChrome && <div className="fixed inset-0 z-0"></div>}
                 {isCustomChrome ? (
-                    <main className="min-h-screen">
+                    <main className="min-h-svh">
                         <ErrorBoundary>{children}</ErrorBoundary>
                     </main>
                 ) : (

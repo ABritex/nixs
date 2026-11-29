@@ -1,12 +1,12 @@
 import { Link, createFileRoute, notFound, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "#/lib/gsap";
-import { useScrollToNext } from "#/features/work/use-scroll-to-next";
+import { useScrollToNext } from "#/features/work/hooks/use-scroll-to-next";
 import { Header } from "#/components/layout/site-chrome";
-import { WorkImageFrame } from "#/features/work/work-image-frame";
+import { WorkImageFrame } from "#/features/work/components/work-image-frame";
 
-import { getWorkProject, WORK_PROJECTS } from "#/features/work/work-data";
-import { SITE_URL, breadcrumbJsonLd, canonicalLink, seo, webPageJsonLd } from "#/lib/seo";
+import { getWorkProject, WORK_PROJECTS } from "#/features/work/constants/work-data";
+import { SITE_URL, breadcrumbJsonLd, canonicalLink, safeJsonLd, seo, webPageJsonLd } from "#/lib/seo";
 
 export const Route = createFileRoute("/work/$slug")({
     loader: ({ params }) => {
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/work/$slug")({
             scripts: [
                 {
                     type: "application/ld+json",
-                    children: JSON.stringify(
+                    children: safeJsonLd(
                         webPageJsonLd({
                             title,
                             description: loaderData.tagline,
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/work/$slug")({
                 },
                 {
                     type: "application/ld+json",
-                    children: JSON.stringify(
+                    children: safeJsonLd(
                         breadcrumbJsonLd([
                             { name: "Home", path: "/" },
                             { name: "Work", path: "/work" },
@@ -211,7 +211,7 @@ function WorkDetailPage() {
     return (
         <div ref={ref} id="top" className="font-sans bg-paper text-ink [--m:clamp(18px,3.2vw,48px)] [--gap:clamp(14px,2vw,30px)]">
             <Header />
-            <main className="wd-page min-h-screen px-[var(--m)] pt-28 pb-10 md:pb-14">
+            <main className="wd-page min-h-svh px-[var(--m)] pt-28 pb-10 md:pb-14">
                 <Link
                     to="/work"
                     className="fixed top-[22px] right-[5.5rem] sm:right-[8.75rem] z-[70] mix-blend-difference text-white inline-flex min-h-11 min-w-11 items-center justify-center sm:justify-start gap-2 text-sm font-semibold tracking-[0.08em] uppercase leading-none no-underline hover:opacity-70 transition-opacity"

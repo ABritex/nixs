@@ -6,10 +6,8 @@ import { ARTICLES } from "#/features/articles/data";
 import { pad } from "#/lib/format";
 import { useSectionTheme } from "../use-section-theme";
 import Magnet from "#/components/interactive/magnet";
-
-const LATEST = [...ARTICLES].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)).slice(0, 2);
-
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+import { LATEST } from "./constants";
+import { formatDate } from "./lib/format-date";
 
 type Mover = { x: (v: number) => void; y: (v: number) => void };
 

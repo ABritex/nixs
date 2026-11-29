@@ -92,6 +92,10 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
     };
 }
 
+export function safeJsonLd(value: unknown) {
+    return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 export function webPageJsonLd({
     title,
     description,

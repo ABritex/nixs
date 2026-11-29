@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Contact } from "@/features/contact";
 import { Header, SiteFooter } from "#/components/layout/site-chrome";
-import { SITE_URL, breadcrumbJsonLd, canonicalLink, seo, webPageJsonLd } from "#/lib/seo";
+import { SITE_URL, breadcrumbJsonLd, canonicalLink, safeJsonLd, seo, webPageJsonLd } from "#/lib/seo";
 
 const PAGE_TITLE = "Contact — Nicholas Abeleda";
 const PAGE_DESCRIPTION = "Get in touch with Nicholas Abeleda for full-stack development, web projects, collaborations, or opportunities.";
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/contact-me")({
         scripts: [
             {
                 type: "application/ld+json",
-                children: JSON.stringify(
+                children: safeJsonLd(
                     webPageJsonLd({
                         title: PAGE_TITLE,
                         description: PAGE_DESCRIPTION,
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/contact-me")({
             },
             {
                 type: "application/ld+json",
-                children: JSON.stringify(
+                children: safeJsonLd(
                     breadcrumbJsonLd([
                         { name: "Home", path: "/" },
                         { name: "Contact", path: "/contact-me" },

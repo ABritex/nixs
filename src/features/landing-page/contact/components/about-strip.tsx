@@ -1,4 +1,4 @@
-import { TIMELINE } from "../constants/timeline";
+import { TIMELINE } from "../../constants/timeline";
 
 const work = TIMELINE.work[0];
 const edu = TIMELINE.education[0];

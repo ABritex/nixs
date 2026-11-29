@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ARTICLES } from "#/features/articles/data";
-import { WORK_PROJECTS } from "#/features/work/work-data";
+import { WORK_PROJECTS } from "#/features/work/constants/work-data";
 import { SITE_URL } from "#/lib/seo";
 
 type SitemapEntry = {

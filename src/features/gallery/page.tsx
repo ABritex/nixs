@@ -4,8 +4,8 @@ import { Header, SiteFooter } from "#/components/layout/site-chrome";
 import { GraphicArt, GraphicLightbox } from "#/components/interactive/graphic-lightbox";
 import { pad } from "#/lib/format";
 import { gsap } from "#/lib/gsap";
-import { COLLECTIONS } from "./collections";
-import type { Collection, Graphic } from "./collections";
+import { COLLECTIONS } from "./lib/collections";
+import type { Collection, Graphic } from "./lib/collections";
 
 /** One piece, either its real image or the placeholder art. */
 function Frame({ g, i, contain }: { g: Graphic; i: number; contain?: boolean }) {
@@ -152,7 +152,7 @@ export function GalleryPage() {
     return (
         <div id="top" className="font-sans bg-paper text-ink [--m:clamp(18px,3.2vw,48px)] [--gap:clamp(14px,2vw,30px)]">
             <Header />
-            <main className="min-h-screen px-[var(--m)] pt-28 pb-24 md:pb-32">
+            <main className="min-h-svh px-[var(--m)] pt-28 pb-24 md:pb-32">
                 <div className="max-w-[1600px] mx-auto">
                     <header className="grid grid-cols-12 gap-x-[var(--gap)] gap-y-8 items-end pb-14 md:pb-20 border-b border-ink/12">
                         <div className="col-span-12 lg:col-span-8">

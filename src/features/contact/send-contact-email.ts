@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 import { env } from "#/routes/-env";
@@ -10,9 +11,34 @@ const contactSchema = z.object({
     message: z.string().min(1).max(5000),
 });
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 3;
+const rateLimitHits = new Map<string, { count: number; resetAt: number }>();
+
+function getClientIp(request: Request) {
+    const forwarded = request.headers.get("x-forwarded-for");
+    if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
+    return request.headers.get("x-real-ip") || "unknown";
+}
+
+function checkRateLimit(ip: string) {
+    const now = Date.now();
+    const entry = rateLimitHits.get(ip);
+    if (!entry || now > entry.resetAt) {
+        rateLimitHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+        return;
+    }
+    if (entry.count >= RATE_LIMIT_MAX) {
+        throw new Error("Too many messages. Please try again later.");
+    }
+    entry.count += 1;
+}
+
 export const sendContactEmail = createServerFn({ method: "POST" })
     .validator(contactSchema)
     .handler(async ({ data }) => {
+        const request = getRequest();
+        checkRateLimit(getClientIp(request));
         const transporter = nodemailer.createTransport({
             service: "gmail",
             auth: {

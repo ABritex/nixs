@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "#/features/landing-page";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, canonicalLink, seo, webPageJsonLd } from "#/lib/seo";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, canonicalLink, safeJsonLd, seo, webPageJsonLd } from "#/lib/seo";
 
 export const Route = createFileRoute("/")({
     head: () => ({
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
         scripts: [
             {
                 type: "application/ld+json",
-                children: JSON.stringify(
+                children: safeJsonLd(
                     webPageJsonLd({
                         title: SITE_TITLE,
                         description: SITE_DESCRIPTION,

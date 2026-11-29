@@ -2,9 +2,9 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { gsap } from "#/lib/gsap";
 import { Header, SiteFooter } from "#/components/layout/site-chrome";
-import { WorkImageFrame } from "#/features/work/work-image-frame";
-import { WORK_PROJECTS } from "#/features/work/work-data";
-import { SITE_URL, breadcrumbJsonLd, canonicalLink, seo, webPageJsonLd } from "#/lib/seo";
+import { WorkImageFrame } from "#/features/work/components/work-image-frame";
+import { WORK_PROJECTS } from "#/features/work/constants/work-data";
+import { SITE_URL, breadcrumbJsonLd, canonicalLink, safeJsonLd, seo, webPageJsonLd } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 const PAGE_TITLE = "Work — Nicholas Abeleda";
@@ -28,11 +28,11 @@ export const Route = createFileRoute("/work/")({
         scripts: [
             {
                 type: "application/ld+json",
-                children: JSON.stringify(webPageJsonLd({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/work", type: "CollectionPage" })),
+                children: safeJsonLd(webPageJsonLd({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/work", type: "CollectionPage" })),
             },
             {
                 type: "application/ld+json",
-                children: JSON.stringify(
+                children: safeJsonLd(
                     breadcrumbJsonLd([
                         { name: "Home", path: "/" },
                         { name: "Work", path: "/work" },
@@ -88,7 +88,7 @@ function WorkPage() {
     return (
         <div ref={ref} id="top" className="font-sans bg-paper text-ink [--m:clamp(18px,3.2vw,48px)] [--gap:clamp(14px,2vw,30px)]">
             <Header />
-            <main className="min-h-screen px-[var(--m)] pt-28 pb-24 md:pb-32">
+            <main className="min-h-svh px-[var(--m)] pt-28 pb-24 md:pb-32">
                 <div className="max-w-[1600px] mx-auto">
                     <header className="grid grid-cols-12 gap-x-[var(--gap)] gap-y-8 items-end pb-14 md:pb-20 border-b border-ink/12">
                         <div className="col-span-12 lg:col-span-8">

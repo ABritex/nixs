@@ -409,10 +409,7 @@ function FlowingMenu({
         return metrics.current.findIndex((m) => m && y >= m.top && y < m.top + m.height);
     };
 
-    /*
-     * FIX: hit-test from the DOM first. The row under the pointer is found with closest("li"), so hover no
-     * longer depends on cached metrics that can be stale or zero after a route change.
-     */
+    // hit-test from DOM first, cached row metrics can go stale after route changes
     const rowFromEvent = (event: { target: EventTarget | null; clientY: number }) => {
         const li = (event.target as Element | null)?.closest("li") ?? null;
         const byDom = li ? rows.current.findIndex((row) => row.item === li) : -1;
@@ -468,11 +465,7 @@ function FlowingMenu({
     const measureRef = useRef(measure);
     measureRef.current = measure;
 
-    /*
-     * FIX: self-healing layout. If the live row geometry differs from the cached metrics (route change,
-     * pin-spacers, late fonts, ScrollTrigger refresh), re-measure before using them.
-     * Returns false while the row has no layout yet (hidden / zero height).
-     */
+    // self-heal layout if cached metrics drift from live row geometry
     const ensureFresh = (index: number) => {
         const el = rows.current[index]?.item;
         if (!el || el.offsetHeight <= 0) return false;
@@ -494,7 +487,7 @@ function FlowingMenu({
             if (part) observer.observe(part);
         });
 
-        // FIX: re-measure when the page is restored (browser back / bfcache) or the tab becomes visible again.
+        // re-measure on bfcache restore / tab visible again
         const remeasure = () => {
             if (!document.hidden) measureRef.current();
         };
@@ -599,11 +592,7 @@ function FlowingMenu({
         };
     }, [intro]);
 
-    /*
-     * FIX: the cleanup used to cancel the frame but leave engine.raf set to the cancelled id. kick() bails out
-     * when raf is truthy, so after ANY effect cleanup + re-run (StrictMode, Fast Refresh, Activity/offscreen)
-     * the animation loop could never start again and hover looked dead. Always reset the handle.
-     */
+    // always clear raf handle on cleanup, or hover can go dead after re-run
     useEffect(() => {
         const loop = engine.current;
         return () => {

@@ -6,8 +6,7 @@ import { useSectionTheme } from "../use-section-theme";
 import Magnet from "#/components/interactive/magnet";
 import TechProximityText from "#/components/interactive/tech-proximity-text";
 import { heroDelay } from "#/components/layout/preloader";
-
-const ROLES = ["Full-stack developer", "UI/UX designer", "Graphic editor", "Builder"];
+import { ROLES } from "./constants";
 
 export default function HeroSection() {
     const ref = useRef<HTMLElement>(null);
@@ -15,7 +14,6 @@ export default function HeroSection() {
 
     useEffect(() => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let off: (() => void) | undefined;
 
         const ctx = gsap.context(() => {
             // one entrance sequence
@@ -45,10 +43,7 @@ export default function HeroSection() {
             });
         }, ref);
 
-        return () => {
-            off?.();
-            ctx.revert();
-        };
+        return () => ctx.revert();
     }, []);
 
     return (

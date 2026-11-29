@@ -4,7 +4,7 @@ import { PERSON } from "#/constants/personal";
 import { SOCIALS } from "#/constants/socials";
 import { useSectionTheme } from "../use-section-theme";
 import Magnet from "#/components/interactive/magnet";
-import AboutStrip from "./about-strip";
+import AboutStrip from "./components/about-strip";
 import { ContactForm } from "#/features/contact/contact-form";
 
 export default function ContactSection() {

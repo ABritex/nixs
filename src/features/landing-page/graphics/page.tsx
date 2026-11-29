@@ -2,94 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, SplitText } from "#/lib/gsap";
 import type { ScrollTrigger } from "gsap/ScrollTrigger";
 import { pad } from "#/lib/format";
-import { GRAPHICS } from "../constants/graphics";
-import type { Graphic } from "../constants/graphics";
 import { useSectionTheme } from "../use-section-theme";
-
-const TILT = [-3, 4, -2, 5, -4, 2];
-const tilt = (i: number) => TILT[i % TILT.length];
-// each new piece wipes in from a different edge
-const WIPE = ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 100%)", "inset(0% 0% 100% 0%)", "inset(0% 100% 0% 0%)"];
-
-const ITEMS = GRAPHICS.filter((g) => g.group === "Featured Graphics");
-
-type LenisLike = { scrollTo: (y: number, o?: { duration?: number }) => void; stop: () => void; start: () => void };
-const getLenis = () => (window as Window & { __lenis?: LenisLike }).__lenis;
-
-/** Real artwork if `image` is set, otherwise a labelled placeholder frame. */
-function Art({ g, i }: { g: Graphic; i: number }) {
-    if (g.image) return <img src={g.image} alt={g.title} loading="lazy" decoding="async" className="size-full object-cover" />;
-    return (
-        <>
-            <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(128,128,128,.16)_0_9px,transparent_9px_18px)]" />
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm opacity-60">{pad(i + 1)}</span>
-            <span className="absolute inset-x-4 bottom-4 font-extrabold leading-[0.9] tracking-[-0.05em]" style={{ fontSize: "min(9vw,8svh)" }}>
-                {g.title}
-            </span>
-        </>
-    );
-}
-
-/** Full-screen viewer for one piece. Esc, backdrop click or the button closes it. */
-function Lightbox({ index, onClose }: { index: number; onClose: () => void }) {
-    const root = useRef<HTMLDivElement>(null);
-    const closeBtn = useRef<HTMLButtonElement>(null);
-    const g = ITEMS[index];
-
-    useEffect(() => {
-        const lenis = getLenis();
-        lenis?.stop();
-        const prev = document.activeElement as HTMLElement | null;
-        closeBtn.current?.focus();
-        const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-        window.addEventListener("keydown", key);
-
-        gsap.fromTo(root.current, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
-        gsap.fromTo(root.current!.querySelector(".g-lb-art"), { clipPath: "inset(10% 10% 10% 10%)", scale: 0.94 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 0.9, ease: "expo.out" });
-
-        return () => {
-            window.removeEventListener("keydown", key);
-            lenis?.start();
-            prev?.focus();
-        };
-    }, []);
-
-    return (
-        <div
-            ref={root}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${g.title}, ${g.kind} ${g.year}`}
-            data-cursor="Close"
-            onClick={onClose}
-            className="fixed inset-0 z-[150] flex flex-col items-center justify-center gap-5 bg-ink/92 px-[var(--m)] py-8 text-paper"
-        >
-            <button
-                ref={closeBtn}
-                type="button"
-                onClick={onClose}
-                className="cursor-target absolute right-[var(--m)] top-6 border border-current px-4 py-2 text-sm font-semibold transition-colors hover:bg-paper hover:text-ink"
-            >
-                Close ✕
-            </button>
-            <div
-                data-cursor=""
-                onClick={(e) => e.stopPropagation()}
-                className="g-lb-art relative aspect-[4/5] h-[min(76svh,880px)] max-w-full overflow-hidden"
-                style={{ background: g.bg, color: g.fg }}
-            >
-                <Art g={g} i={index} />
-            </div>
-            <p className="text-sm">
-                <span className="mr-3 text-gold">{pad(index + 1)}</span>
-                {g.title}
-                <span className="ml-3 opacity-60">
-                    {g.kind}, {g.year}
-                </span>
-            </p>
-        </div>
-    );
-}
+import { ITEMS, WIPE, tilt } from "./constants";
+import { getLenis } from "./lib/get-lenis";
+import { Art } from "./components/art";
+import { Lightbox } from "./components/lightbox";
 
 export default function GraphicsSection() {
     const ref = useRef<HTMLElement>(null);

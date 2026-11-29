@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
 
 export type NoiseBlendMode = "normal" | "overlay" | "soft-light" | "multiply" | "screen" | "difference";
 
@@ -18,7 +19,7 @@ export type NoiseProps = {
     fixed?: boolean;
     zIndex?: number;
     className?: string;
-    style?: React.CSSProperties;
+    style?: CSSProperties;
 };
 
 const ROOT = "pointer-events-none absolute inset-0 overflow-hidden";

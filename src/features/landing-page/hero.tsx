@@ -1,15 +1,15 @@
 import { Suspense, lazy } from "react";
-import HeroSection from "./sections/hero-section";
+import HeroSection from "./hero-section";
 import MorphShape from "./morph-shape";
 import Cursor from "./cursor";
 import SmoothScroll from "./smooth-scroll";
 import { Header, Preloader } from "#/components/layout/site-chrome";
 
-const WorkSection = lazy(() => import("./sections/work-section"));
-const GraphicsSection = lazy(() => import("./sections/graphics-section"));
-const ServicesSection = lazy(() => import("./sections/services-section"));
-const ArticlesSection = lazy(() => import("./sections/articles-section"));
-const ContactSection = lazy(() => import("./sections/contact-section"));
+const WorkSection = lazy(() => import("./work"));
+const GraphicsSection = lazy(() => import("./graphics"));
+const ServicesSection = lazy(() => import("./services"));
+const ArticlesSection = lazy(() => import("./articles"));
+const ContactSection = lazy(() => import("./contact"));
 
 const Gap = () => <div className="min-h-svh" />;
 
