@@ -4,6 +4,7 @@ import { gsap } from "#/lib/gsap";
 import { useScrollToNext } from "#/features/work/hooks/use-scroll-to-next";
 import { Header } from "#/components/layout/site-chrome";
 import { WorkImageFrame } from "#/features/work/components/work-image-frame";
+import { responsiveSrcSet } from "#/lib/responsive-image";
 
 import { getWorkProject, WORK_PROJECTS } from "#/features/work/constants/work-data";
 import { SITE_URL, breadcrumbJsonLd, canonicalLink, safeJsonLd, seo, webPageJsonLd } from "#/lib/seo";
@@ -385,13 +386,21 @@ function WorkDetailPage() {
                                                     {project.gallery.map((src, i) => (
                                                         <figure key={src} className="mb-[var(--gap)] break-inside-avoid">
                                                             <div className="group/frame relative overflow-hidden border border-current/15 bg-ink/[0.03]">
-                                                                <img
-                                                                    src={src}
-                                                                    alt={`${project.title} gallery image ${i + 1}`}
-                                                                    loading="lazy"
-                                                                    decoding="async"
-                                                                    className="block w-full h-auto transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/frame:scale-[1.02]"
-                                                                />
+                                                                {(() => {
+                                                                    const srcSet = responsiveSrcSet(src);
+                                                                    const imgSrc = srcSet ? src.replace(/\.webp$/, "-960.webp") : src;
+                                                                    return (
+                                                                        <img
+                                                                            src={imgSrc}
+                                                                            srcSet={srcSet}
+                                                                            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                                                                            alt={`${project.title} gallery image ${i + 1}`}
+                                                                            loading="lazy"
+                                                                            decoding="async"
+                                                                            className="block w-full h-auto transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/frame:scale-[1.02]"
+                                                                        />
+                                                                    );
+                                                                })()}
                                                                 <div aria-hidden className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-current/10" />
                                                             </div>
                                                         </figure>
