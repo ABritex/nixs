@@ -7,7 +7,7 @@ Full-stack developer portfolio built with TanStack Router, GSAP, and Tailwind CS
 - **Framework:** TanStack Start (Vite + TanStack Router)
 - **Styling:** Tailwind CSS v4 + shadcn/ui
 - **Animations:** GSAP + Framer Motion
-- **Forms:** EmailJS
+- **Forms:** Nodemailer (SMTP)
 - **Language:** TypeScript
 
 ## Getting Started

@@ -1,39 +1,45 @@
-import { Suspense, lazy } from 'react'
-import HeroSection from './sections/hero-section'
+import { Suspense, lazy } from "react";
+import HeroSection from "./hero-section";
+import MorphShape from "./morph-shape";
+import Cursor from "./cursor";
+import SmoothScroll from "./smooth-scroll";
+import { Header, Preloader } from "#/components/layout/site-chrome";
 
-const TimelineSection = lazy(() => import('./sections/timeline-section'))
-const WorkSection = lazy(() => import('./sections/work-section'))
-const ContactSection = lazy(() => import('./sections/contact-section'))
+const WorkSection = lazy(() => import("./work"));
+const GraphicsSection = lazy(() => import("./graphics"));
+const ServicesSection = lazy(() => import("./services"));
+const ArticlesSection = lazy(() => import("./articles"));
+const ContactSection = lazy(() => import("./contact"));
+
+const Gap = () => <div className="min-h-svh" />;
 
 export default function Hero() {
     return (
-        <div className="font-mono overflow-x-hidden">
-            <HeroSection />
-            <Suspense fallback={<SectionSkeleton />}>
-                <TimelineSection />
-            </Suspense>
-            <Suspense fallback={<SectionSkeleton />}>
-                <WorkSection />
-            </Suspense>
-            <Suspense fallback={<SectionSkeleton />}>
-                <ContactSection />
-            </Suspense>
-        </div>
-    )
-}
+        <div className="font-sans overflow-x-clip relative bg-paper text-ink [--m:clamp(18px,3.2vw,48px)] [--gap:clamp(14px,2vw,30px)]">
+            <SmoothScroll />
+            <Preloader />
+            <Header />
+            <Cursor />
+            <MorphShape />
 
-function SectionSkeleton() {
-    return (
-        <div className="min-h-screen flex items-center justify-center px-6">
-            <div className="w-full max-w-4xl mx-auto space-y-6 animate-pulse">
-                <div className="h-4 w-32 bg-muted/30 rounded mx-auto" />
-                <div className="h-10 w-64 bg-muted/20 rounded mx-auto" />
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {Array.from({ length: 6 }).map((_, i) => (
-                        <div key={i} className="h-24 bg-muted/10 rounded-xl" />
-                    ))}
-                </div>
-            </div>
+            <main className="relative z-10">
+                <HeroSection />
+                <Suspense fallback={<Gap />}>
+                    <WorkSection />
+                </Suspense>
+                <Suspense fallback={<Gap />}>
+                    <GraphicsSection />
+                </Suspense>
+                <Suspense fallback={<Gap />}>
+                    <ServicesSection />
+                </Suspense>
+                <Suspense fallback={<Gap />}>
+                    <ArticlesSection />
+                </Suspense>
+                <Suspense fallback={<Gap />}>
+                    <ContactSection />
+                </Suspense>
+            </main>
         </div>
-    )
+    );
 }

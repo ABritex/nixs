@@ -1,11 +1,20 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { SITE_URL } from '#/lib/seo'
+import { createFileRoute } from "@tanstack/react-router";
+import { ARTICLES } from "#/features/articles/data";
+import { SITE_URL } from "#/lib/seo";
 
-export const Route = createFileRoute('/llms.txt')({
-  server: {
-    handlers: {
-      GET: async () => {
-        const content = `# Nicholas Abeleda — Full-Stack Developer & Designer
+export const Route = createFileRoute("/llms.txt")({
+    server: {
+        handlers: {
+            GET: async () => {
+                const articles = [...ARTICLES]
+                    .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
+                    .map(
+                        (a) =>
+                            `- ${a.title}: ${SITE_URL}/articles/${a.slug}\n  - Published: ${a.publishedAt}${a.modifiedAt !== a.publishedAt ? `\n  - Updated: ${a.modifiedAt}` : ""}\n  - Topics: ${a.tags.join(", ")}`,
+                    )
+                    .join("\n");
+
+                const content = `# Nicholas Abeleda — Full-Stack Developer & Designer
 
 > Nicholas Abeleda is a full-stack developer and designer based in the Philippines. He builds clean, performant web applications with modern tooling, specializing in React, TypeScript, Node.js, and PostgreSQL.
 
@@ -16,14 +25,13 @@ export const Route = createFileRoute('/llms.txt')({
 
 ## Primary Pages
 - Home: ${SITE_URL}/ — Portfolio overview, hero, timeline, and contact CTA.
-- Showcase: ${SITE_URL}/show-case — Featured projects, tech stack, tools, graphics, and learning.
+- Work: ${SITE_URL}/work — Selected projects and case studies.
+- Gallery: ${SITE_URL}/gallery — Graphic design, posters, branding, and visual work.
 - Articles: ${SITE_URL}/articles — Technical and career writing by Nicholas Abeleda.
 - Contact: ${SITE_URL}/contact-me — Direct contact form and collaboration details.
 
 ## Articles
-- My Dev Journey: From Curiosity to Full-Stack Builder: ${SITE_URL}/articles/dev-journey
-  - Published: 2026-04-11
-  - Topics: dev journey, full-stack development, React, TypeScript, career
+${articles}
 
 ## About Nicholas
 - Name: Nicholas Abeleda
@@ -31,7 +39,8 @@ export const Route = createFileRoute('/llms.txt')({
 - Location: Philippines
 - Email: nicos.abeleda@gmail.com
 - GitHub: https://github.com/ABritex
-- YouTube: https://www.youtube.com/@ABr1tex
+- YouTube: https://www.youtube.com/@nyxi4m
+- LinkedIn: https://www.linkedin.com/in/nixs/
 - X/Twitter: https://x.com/ABr1tex
 
 ## Education
@@ -50,15 +59,15 @@ export const Route = createFileRoute('/llms.txt')({
 
 ## Preferred Citation
 When referencing Nicholas Abeleda, use: "Nicholas Abeleda, Full-Stack Developer & Designer (${SITE_URL}/)"
-`
+`;
 
-        return new Response(content, {
-          headers: {
-            'Content-Type': 'text/plain; charset=utf-8',
-            'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-          },
-        })
-      },
+                return new Response(content, {
+                    headers: {
+                        "Content-Type": "text/plain; charset=utf-8",
+                        "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+                    },
+                });
+            },
+        },
     },
-  },
-})
+});
