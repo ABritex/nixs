@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "#/lib/gsap";
 import { pad } from "#/lib/format";
+import { responsiveSrcSet } from "#/lib/responsive-image";
 import type { Graphic } from "#/features/landing-page/constants/graphics";
 
 type LenisLike = { stop: () => void; start: () => void };
@@ -9,7 +10,11 @@ const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)
 
 /** Real artwork if `image` is set, otherwise a labelled placeholder frame. Fills its (relative) parent. */
 export function GraphicArt({ g, i, titleSize = "clamp(1.75rem, 3.2vw, 3rem)" }: { g: Graphic; i: number; titleSize?: string }) {
-    if (g.image) return <img src={g.image} alt={g.title} loading="lazy" decoding="async" className="size-full object-cover" />;
+    if (g.image) {
+        const srcSet = responsiveSrcSet(g.image);
+        const src = srcSet ? g.image.replace(/\.webp$/, "-800.webp") : g.image;
+        return <img src={src} srcSet={srcSet} sizes="(max-width: 640px) 80vw, 530px" alt={g.title} loading="lazy" decoding="async" className="size-full object-cover" />;
+    }
     return (
         <>
             <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(128,128,128,.16)_0_9px,transparent_9px_18px)]" />
@@ -135,7 +140,11 @@ export function GraphicLightbox({ items, index, onChange, onClose }: Props) {
             <div data-cursor="" onClick={(e) => e.stopPropagation()} className="flex flex-col items-center gap-5">
                 <div ref={art} className="overflow-hidden">
                     {g.image ? (
-                        <img src={g.image} alt={g.title} className="block max-h-[72svh] max-w-[min(78vw,1200px)] object-contain" />
+                        (() => {
+                            const srcSet = responsiveSrcSet(g.image);
+                            const src = srcSet ? g.image.replace(/\.webp$/, "-1200.webp") : g.image;
+                            return <img src={src} srcSet={srcSet} sizes="(max-width: 1024px) 100vw, 1200px" alt={g.title} className="block max-h-[72svh] max-w-[min(78vw,1200px)] object-contain" />;
+                        })()
                     ) : (
                         <div className="relative aspect-[4/5] h-[min(72svh,860px)] max-w-[78vw]" style={{ background: g.bg, color: g.fg }}>
                             <GraphicArt g={g} i={index} titleSize="clamp(2.5rem, 6vw, 5rem)" />

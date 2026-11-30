@@ -1,4 +1,5 @@
 import { cn } from "#/lib/utils";
+import { responsiveSrcSet } from "#/lib/responsive-image";
 
 interface WorkImageFrameProps {
     cover: string | null;
@@ -19,15 +20,22 @@ export function WorkImageFrame({ cover, title, index, className, imageClassName,
         <div className={cn("group/frame relative overflow-hidden border border-current/15 bg-ink/[0.03]", aspect, className)}>
             {cover ? (
                 <>
-                    <img
-                        src={cover}
-                        alt={title}
-                        loading={priority ? "eager" : "lazy"}
-                        decoding="async"
-                        fetchPriority={priority ? "high" : "auto"}
-                        sizes={sizes}
-                        className={cn("absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/frame:scale-[1.03]", imageClassName)}
-                    />
+                    {(() => {
+                        const srcSet = responsiveSrcSet(cover);
+                        const src = srcSet ? cover.replace(/\.webp$/, priority ? "-1280.webp" : "-960.webp") : cover;
+                        return (
+                            <img
+                                src={src}
+                                srcSet={srcSet}
+                                alt={title}
+                                loading={priority ? "eager" : "lazy"}
+                                decoding="async"
+                                fetchPriority={priority ? "high" : "auto"}
+                                sizes={sizes}
+                                className={cn("absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/frame:scale-[1.03]", imageClassName)}
+                            />
+                        );
+                    })()}
                     {label && (
                         <div className="absolute left-5 top-5 md:left-7 md:top-7 z-10">
                             <span className="inline-flex px-3 py-1.5 text-[11px] font-semibold tracking-[0.22em] uppercase bg-paper/88 text-ink backdrop-blur-sm border border-current/10">

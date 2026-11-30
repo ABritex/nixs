@@ -1,9 +1,14 @@
 import { pad } from "#/lib/format";
+import { responsiveSrcSet } from "#/lib/responsive-image";
 import type { Graphic } from "../../constants/graphics";
 
 /** Real artwork if `image` is set, otherwise a labelled placeholder frame. */
 export function Art({ g, i }: { g: Graphic; i: number }) {
-    if (g.image) return <img src={g.image} alt={g.title} loading="lazy" decoding="async" sizes="(max-width: 640px) 80vw, 530px" className="size-full object-cover" />;
+    if (g.image) {
+        const srcSet = responsiveSrcSet(g.image);
+        const src = srcSet ? g.image.replace(/\.webp$/, "-800.webp") : g.image;
+        return <img src={src} srcSet={srcSet} alt={g.title} loading="lazy" decoding="async" sizes="(max-width: 640px) 80vw, 530px" className="size-full object-cover" />;
+    }
     return (
         <>
             <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(128,128,128,.16)_0_9px,transparent_9px_18px)]" />

@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Header, SiteFooter } from "#/components/layout/site-chrome";
 import { GraphicArt, GraphicLightbox } from "#/components/interactive/graphic-lightbox";
 import { pad } from "#/lib/format";
+import { responsiveSrcSet } from "#/lib/responsive-image";
 import { gsap } from "#/lib/gsap";
 import { COLLECTIONS } from "./lib/collections";
 import type { Collection, Graphic } from "./lib/collections";
@@ -10,7 +11,9 @@ import type { Collection, Graphic } from "./lib/collections";
 /** One piece, either its real image or the placeholder art. */
 function Frame({ g, i, contain }: { g: Graphic; i: number; contain?: boolean }) {
     if (g.image) {
-        return <img src={g.image} alt={g.title} decoding="async" className={`block size-full ${contain ? "object-contain" : "object-cover"}`} />;
+        const srcSet = responsiveSrcSet(g.image);
+        const src = srcSet ? g.image.replace(/\.webp$/, "-1200.webp") : g.image;
+        return <img src={src} srcSet={srcSet} sizes="(max-width: 1024px) 100vw, 80vw" alt={g.title} decoding="async" className={`block size-full ${contain ? "object-contain" : "object-cover"}`} />;
     }
     return (
         <div className="relative size-full" style={{ background: g.bg, color: g.fg }}>
@@ -185,14 +188,21 @@ export function GalleryPage() {
                                 >
                                     <div className="overflow-hidden bg-ink/[0.04]">
                                         {g.image ? (
-                                            <img
-                                                src={g.image}
-                                                alt={g.title}
-                                                loading="lazy"
-                                                decoding="async"
-                                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                                className="block h-auto w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.02]"
-                                            />
+                                            (() => {
+                                                const srcSet = responsiveSrcSet(g.image);
+                                                const src = srcSet ? g.image.replace(/\.webp$/, "-800.webp") : g.image;
+                                                return (
+                                                    <img
+                                                        src={src}
+                                                        srcSet={srcSet}
+                                                        alt={g.title}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                        className="block h-auto w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.02]"
+                                                    />
+                                                );
+                                            })()
                                         ) : (
                                             <div className="w-full" style={{ aspectRatio: "4 / 5", background: g.bg, color: g.fg }}>
                                                 <GraphicArt g={g} i={i} />

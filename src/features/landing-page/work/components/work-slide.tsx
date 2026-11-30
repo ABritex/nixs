@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { responsiveSrcSet } from "#/lib/responsive-image";
 import type { Project } from "../../constants/projects";
 
 type Props = {
@@ -58,14 +59,22 @@ export function WorkSlide({ project, index }: Props) {
                             aria-label={`View ${project.title} case study`}
                         >
                             {project.images?.[k] ? (
-                                <img
-                                    src={project.images[k]}
-                                    alt={s}
-                                    loading="lazy"
-                                    decoding="async"
-                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
-                                    className="w-pan absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/shot:scale-[1.03]"
-                                />
+                                (() => {
+                                    const image = project.images[k];
+                                    const srcSet = responsiveSrcSet(image);
+                                    const src = srcSet ? image.replace(/\.webp$/, "-960.webp") : image;
+                                    return (
+                                        <img
+                                            src={src}
+                                            srcSet={srcSet}
+                                            alt={s}
+                                            loading="lazy"
+                                            decoding="async"
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
+                                            className="w-pan absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/shot:scale-[1.03]"
+                                        />
+                                    );
+                                })()
                             ) : (
                                 <div className="w-pan absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(128,128,128,.2)_0_9px,transparent_9px_18px)]" />
                             )}
