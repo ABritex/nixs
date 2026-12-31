@@ -37,7 +37,7 @@ export function Header() {
             <div ref={bar} aria-hidden className="fixed inset-x-0 top-0 h-0.5 z-[70] bg-gold origin-left scale-x-0 pointer-events-none" />
             <Magnet padding={60} magnetStrength={3} style={{ position: "fixed", top: 32, left: 32, zIndex: 60 }}>
                 <a href="/" className="cursor-target block" aria-label="Home">
-                    <img src="/logo192.png" alt="Nicholas Abeleda logo" className="h-9 w-9 object-contain" width={36} height={36} />
+                    <img src="/logo.svg" alt="Nicholas Abeleda logo" className="h-9 w-9 object-contain" width={36} height={36} />
                 </a>
             </Magnet>
             <Magnet

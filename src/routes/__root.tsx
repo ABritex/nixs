@@ -35,7 +35,8 @@ export const Route = createRootRoute({
             { name: "twitter:creator", content: SITE_TWITTER },
         ],
         links: [
-            { rel: "icon", type: "image/png", href: "/logo192.png" },
+            { rel: "icon", type: "image/png", sizes: "192x192", href: "/logo192.png" },
+            { rel: "icon", type: "image/svg+xml", sizes: "any", href: "/logo.svg" },
             { rel: "apple-touch-icon", href: "/logo192.png" },
             { rel: "manifest", href: "/manifest.json" },
             { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "/sitemap.xml" },

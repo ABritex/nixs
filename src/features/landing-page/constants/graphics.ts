@@ -14,11 +14,11 @@ export type Graphic = {
 
 /** Placeholders: replace titles/years and add `image` paths for your real work. */
 export const GRAPHICS: readonly Graphic[] = [
-    { title: "Poster", kind: "Poster", year: "2026", bg: "#0f2f2c", fg: "#efebe3", image: "/images/graphics-card/01-poster.webp", group: "Featured Graphics", cover: true },
-    { title: "Social post", kind: "Social media", year: "2026", bg: "#0b0b0c", fg: "#c8a664", image: "/images/graphics-card/02-social-post.webp", group: "Featured Graphics" },
-    { title: "Logo mark", kind: "Branding", year: "2026", bg: "#efebe3", fg: "#0b0b0c", image: "/images/graphics-card/03-logo-mark.webp", group: "Featured Graphics" },
-    { title: "Photo edit", kind: "Retouch", year: "2024", bg: "#2b2b2e", fg: "#efebe3", image: "/images/graphics-card/04-photo-edit.webp", group: "Featured Graphics" },
-    { title: "Event banner", kind: "Print", year: "2023", bg: "#7a5c2e", fg: "#efebe3", image: "/images/graphics-card/05-event-banner.webp", group: "Featured Graphics" },
+    { title: "Beyond Gravity", kind: "Poster", year: "2026", bg: "#f3f1e9", fg: "#101112", image: "/images/graphics-card/01-poster.webp", group: "Featured Graphics", cover: true },
+    { title: "Cà Phê Sữa Đá", kind: "Social media", year: "2026", bg: "#fff2d3", fg: "#20389a", image: "/images/graphics-card/02-social-post.webp", group: "Featured Graphics" },
+    { title: "NIXS — Stacked N", kind: "Branding", year: "2026", bg: "#0f0f0f", fg: "#ffffff", image: "/images/graphics-card/03-logo-mark.webp", group: "Featured Graphics" },
+    { title: "Last Train", kind: "Photo edit", year: "2026", bg: "#111921", fg: "#f5efe6", image: "/images/graphics-card/04-photo-edit.webp", group: "Featured Graphics" },
+    { title: "Phase Shift", kind: "Event banner", year: "2026", bg: "#ceff29", fg: "#111210", image: "/images/graphics-card/05-event-banner.webp", group: "Featured Graphics" },
 
     // Karots Bands
     { title: "Karots Logo", kind: "Branding", year: "2025", bg: "#0b0b0c", fg: "#efebe3", image: "/images/gallery/karots-bands/karots-logo.webp", group: "Karots Bands", cover: true },
