@@ -9,6 +9,8 @@ export interface WorkProject {
     githubUrls?: string[];
     cover: string | null;
     hero?: string | null;
+    portrait?: string;
+    imageFit?: "cover" | "contain";
     gallery?: readonly string[];
     tech: string[];
     problem: string;
@@ -18,6 +20,33 @@ export interface WorkProject {
 }
 
 export const WORK_PROJECTS: WorkProject[] = [
+    {
+        slug: "kysx",
+        title: "KYSX",
+        tagline: "An interactive keyboard guide with 3D switch models, sound comparisons and a virtual 70% keyboard.",
+        role: "Independent developer",
+        period: "2026",
+        liveUrl: "https://kysx.vercel.app/",
+        githubUrl: "https://github.com/ABritex/KYSX",
+        cover: "/images/work-cover/kysx-cover.webp",
+        hero: "/images/work-hero/kysx-hero.webp",
+        portrait: "/images/work-detail-portrait/kysx-portrait.webp",
+        imageFit: "contain",
+        gallery: ["/images/workl-shot/kysx-shot-01.webp", "/images/workl-shot/kysx-shot-02.webp", "/images/workl-shot/kysx-shot-03.webp"],
+        tech: ["Next.js", "React", "TypeScript", "Three.js", "Tailwind CSS"],
+        problem:
+            "Two keyboard switches can register a press at the same depth and still feel very different. I wanted people to see what moves under the keycap and hear how the switches sound before choosing one.",
+        architecture: [
+            "I built a Three.js viewer that lets people take apart ten switch designs and follow the parts as a key press registers.",
+            "Explorer and Compare share the selected switches, so people can move from one mechanism to a side-by-side view of force, travel and reset.",
+            "Switch Lab pairs recordings with optional foam filters. The virtual keyboard uses the same sound profiles so people can try a build while typing.",
+            "The 3D views run in web workers where supported. On other browsers, the same scenes render on the main thread.",
+        ],
+        tradeoffs:
+            "A recording captures one keyboard setup. A different case, desk or set of keycaps can change the sound. I labeled the simulated foam effects and identified where a switch uses a reference recording from another model.",
+        outcome:
+            "Visitors can compare a mechanical switch with a Hall effect switch, build a virtual 70% keyboard and take a typing test. On desktop, Aim Lab shows how movement settings affect a quick change of direction.",
+    },
     {
         slug: "dan-eli-portfolio",
         title: "Dan Eli Portfolio",

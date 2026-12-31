@@ -141,7 +141,7 @@ function WorkPage() {
                                             index={index}
                                             aspect="aspect-[16/10] md:aspect-[5/4]"
                                             className="bg-ink/[0.04]"
-                                            imageClassName="group-hover:scale-[1.035]"
+                                            imageClassName={cn("group-hover:scale-[1.035]", project.imageFit === "contain" && "object-contain bg-ink")}
                                             priority={i === 0}
                                         />
                                     </Link>

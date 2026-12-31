@@ -247,7 +247,8 @@ function WorkDetailPage() {
                             index={index}
                             aspect="aspect-[16/10] md:aspect-[16/8]"
                             priority
-                            label={(project.hero ?? project.cover) ? "Case study" : "Project visual"}
+                            imageClassName={project.imageFit === "contain" ? "object-contain bg-ink" : undefined}
+                            label={project.imageFit === "contain" ? undefined : (project.hero ?? project.cover) ? "Case study" : "Project visual"}
                             className="bg-ink/[0.04]"
                         />
                     </div>
@@ -357,7 +358,15 @@ function WorkDetailPage() {
                                         <p className="text-2xl md:text-3xl leading-[1.35] tracking-[-0.025em] text-balance max-w-[24ch]">{project.problem}</p>
                                     </div>
                                     <div className="col-span-12 md:col-span-5">
-                                        <WorkImageFrame cover={null} title={project.title} index={index} aspect="aspect-[4/5] md:aspect-[5/6]" label="Detail image slot" className="bg-ink/[0.04]" />
+                                        <WorkImageFrame
+                                            cover={project.portrait ?? null}
+                                            title={project.title}
+                                            index={index}
+                                            aspect="aspect-[4/5] md:aspect-[5/6]"
+                                            imageClassName={project.imageFit === "contain" ? "object-contain bg-ink" : undefined}
+                                            label={project.portrait ? undefined : "Detail image slot"}
+                                            className="bg-ink/[0.04]"
+                                        />
                                     </div>
                                 </section>
 
