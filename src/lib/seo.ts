@@ -1,8 +1,8 @@
 const envSiteUrl = import.meta.env.VITE_SITE_URL?.trim();
 export const SITE_URL = (envSiteUrl && envSiteUrl.length > 0 ? envSiteUrl : "https://nixs-portfolio.vercel.app").replace(/\/$/, "");
 export const SITE_NAME = "Nicholas Abeleda";
-export const SITE_BRAND = "Nicholas Abeleda — Full-Stack Developer & Designer";
-export const SITE_TITLE = SITE_BRAND;
+export const SITE_ALTERNATE_NAME = "Nixs";
+export const SITE_TITLE = `${SITE_NAME} — Full-Stack Developer & Designer`;
 export const SITE_DESCRIPTION = "Full-stack developer specializing in React, TypeScript, Node.js, and modern web technologies. Building clean, performant web applications from the Philippines.";
 export const SITE_OG_IMAGE = `${SITE_URL}/images/nicholas-1x1.png`;
 export const SITE_TWITTER = "@ABr1tex";
@@ -29,7 +29,6 @@ export function seo({ title, description, image = SITE_OG_IMAGE, url, type = "we
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: type },
-        { property: "og:site_name", content: SITE_BRAND },
         { property: "og:image", content: image },
         { property: "og:image:alt", content: title },
         { property: "og:locale", content: "en_US" },

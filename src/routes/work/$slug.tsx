@@ -1,4 +1,4 @@
-import { Link, createFileRoute, notFound, useNavigate, useRouter } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound, redirect, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "#/lib/gsap";
 import { useScrollToNext } from "#/features/work/hooks/use-scroll-to-next";
@@ -11,6 +11,10 @@ import { SITE_URL, breadcrumbJsonLd, canonicalLink, safeJsonLd, seo, webPageJson
 
 export const Route = createFileRoute("/work/$slug")({
     loader: ({ params }) => {
+        if (params.slug === "daneli") {
+            throw redirect({ to: "/work/$slug", params: { slug: "dan-eli-portfolio" }, search: true, statusCode: 301 });
+        }
+
         const project = getWorkProject(params.slug);
         if (!project) throw notFound();
         return project;

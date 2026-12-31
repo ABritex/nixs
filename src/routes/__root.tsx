@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import appCss from "../styles.css?url";
 
 import { cn } from "#/lib/utils";
-import { SITE_BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_TWITTER, SITE_URL, safeJsonLd } from "#/lib/seo";
+import { SITE_ALTERNATE_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_TWITTER, SITE_URL, safeJsonLd } from "#/lib/seo";
 
 import { ErrorBoundary } from "#/components/layout/error-boundary";
 import { NotFound } from "#/components/layout/not-found";
@@ -27,7 +27,7 @@ export const Route = createRootRoute({
             { name: "creator", content: SITE_NAME },
             { name: "publisher", content: SITE_NAME },
             { name: "format-detection", content: "telephone=no" },
-            { property: "og:site_name", content: SITE_BRAND },
+            { property: "og:site_name", content: SITE_NAME },
             { property: "og:locale", content: "en_US" },
             { property: "og:image:type", content: "image/png" },
             { name: "twitter:card", content: "summary_large_image" },
@@ -49,8 +49,8 @@ export const Route = createRootRoute({
                     "@context": "https://schema.org",
                     "@type": "WebSite",
                     "@id": `${SITE_URL}/#website`,
-                    name: SITE_BRAND,
-                    alternateName: SITE_NAME,
+                    name: SITE_NAME,
+                    alternateName: SITE_ALTERNATE_NAME,
                     url: SITE_URL,
                     description: SITE_DESCRIPTION,
                     inLanguage: "en-US",
