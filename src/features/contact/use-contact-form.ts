@@ -75,7 +75,7 @@ export function useContactForm() {
             setState("loading");
             try {
                 await sendContactEmail({ data: form });
-                trackEvent("generate_lead", { form: "contact", subject: form.subject || "unknown" });
+                trackEvent("generate_lead", { form: "contact" });
                 setState("success");
                 setForm(EMPTY_FORM);
                 const newCooldownEnd = Date.now() + CONTACT_COOLDOWN_MS;

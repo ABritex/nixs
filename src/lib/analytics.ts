@@ -20,8 +20,9 @@ export function loadAnalytics() {
     if (typeof window === "undefined" || window.gtag) return;
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
+    window.gtag = function gtag() {
+        // Google reads gtag commands as Arguments objects. Arrays are handled differently.
+        window.dataLayer?.push(arguments);
     };
     window.gtag("js", new Date());
     window.gtag("config", GA_MEASUREMENT_ID);
